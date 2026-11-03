@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drum Kids - Lesson 6: Double Kick</title>
+    <title>Drum Kids - Lição 6: Bumbo Duplo (Double Kick)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Fontes -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
-        /* VISUAL KIDS & NEON STYLE */
+        /* ESTILO VISUAL KIDS & NEON (ECRÃ) */
         body {
             font-family: 'Nunito', sans-serif;
             background-color: #0f172a;
@@ -22,117 +22,250 @@
         h1, h2, h3, .fun-font { font-family: 'Fredoka', cursive; }
         .gpu-accelerated { transform: translateZ(0); will-change: transform; }
         
-        /* Language Buttons - Com Imagens Reais */
-        .lang-active { opacity: 1; transform: scale(1.15); border-color: #f97316; background-color: rgba(249, 115, 22, 0.4); box-shadow: 0 0 15px rgba(249, 115, 22, 0.6); }
+        /* Botões de Idioma - Com Imagens Reais */
+        .lang-active { opacity: 1; transform: scale(1.15); border-color: #f97316; background-color: rgba(249, 115, 22, 0.35); box-shadow: 0 0 15px rgba(249, 115, 22, 0.6); }
         .lang-idle { opacity: 0.4; border-color: transparent; background-color: rgba(30, 41, 59, 0.5); }
         .lang-idle:hover { opacity: 0.8; transform: scale(1.05); border-color: #475569; }
 
-        /* Neon Colors for Instruments */
-        .neon-box-yellow { box-shadow: 0 0 10px rgba(250, 204, 21, 0.3), inset 0 0 5px rgba(250, 204, 21, 0.1); border-color: #facc15 !important; }
-        .neon-box-blue { box-shadow: 0 0 10px rgba(99, 102, 241, 0.3), inset 0 0 5px rgba(99, 102, 241, 0.1); border-color: #6366f1 !important; }
-        .neon-box-red { box-shadow: 0 0 10px rgba(239, 68, 68, 0.3), inset 0 0 5px rgba(239, 68, 68, 0.1); border-color: #ef4444 !important; }
+        /* Cores Néon dos Instrumentos */
+        .neon-box-yellow { box-shadow: 0 0 10px rgba(250, 204, 21, 0.35), inset 0 0 5px rgba(250, 204, 21, 0.15); border-color: #facc15 !important; }
+        .neon-box-blue { box-shadow: 0 0 12px rgba(99, 102, 241, 0.45), inset 0 0 6px rgba(99, 102, 241, 0.2); border-color: #6366f1 !important; }
+        .neon-box-red { box-shadow: 0 0 12px rgba(239, 68, 68, 0.4), inset 0 0 5px rgba(239, 68, 68, 0.15); border-color: #ef4444 !important; }
+        .neon-box-orange { box-shadow: 0 0 15px rgba(249, 115, 22, 0.55), inset 0 0 8px rgba(249, 115, 22, 0.25); border-color: #f97316 !important; }
 
-        .beat-active { transform: scale(1.15) translateZ(0); filter: brightness(1.5); z-index: 20; transition: transform 0.05s ease-out; }
-        .grid-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); transform: translateZ(0); }
-        .grid-btn:active { transform: scale(0.95); }
+        .beat-active { transform: scale(1.18) translateZ(0); filter: brightness(1.6); z-index: 20; transition: transform 0.04s ease-out; }
+        .grid-btn { transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); transform: translateZ(0); }
+        .grid-btn:active { transform: scale(0.92); }
 
-        /* Luzes Indicadoras */
-        .metronome-active { background-color: #eab308; box-shadow: 0 0 15px #eab308; transform: scale(1.1); }
-        .indicator-idle { background-color: #1e293b; opacity: 0.5; transform: scale(1); }
+        /* Destaque da Coluna Atual no Modo Passo a Passo */
+        .step-column-highlight {
+            outline: 3px solid #f97316 !important;
+            box-shadow: 0 0 18px rgba(249, 115, 22, 0.75) !important;
+            z-index: 15;
+        }
+
+        /* Luzes do Metrónomo */
+        .metronome-active { background-color: #f97316; box-shadow: 0 0 18px #f97316; transform: scale(1.18); border-color: #ffedd5 !important; }
+        .indicator-idle { background-color: #1e293b; opacity: 0.45; transform: scale(1); }
+
+        /* Badges Didáticos */
+        .badge-r { background-color: #eab308; color: #422006; }
+        .badge-l { background-color: #6366f1; color: #ffffff; }
+        .badge-kick1 { background-color: #ef4444; color: #ffffff; }
+        .badge-kick2 { background-color: #f97316; color: #431407; box-shadow: 0 0 8px rgba(249, 115, 22, 0.8); }
 
         ::-webkit-scrollbar { width: 10px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 5px; }
         ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* ========================================================================= */
+        /* MODO DE IMPRESSÃO ECO A4 (FUNDO 100% BRANCO, LETRAS PRETAS, ZERO TINTA PRETA) */
+        /* ========================================================================= */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 10mm;
+            }
+            html, body {
+                background: #ffffff !important;
+                background-color: #ffffff !important;
+                background-image: none !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            /* Remove todos os fundos escuros, gradientes e sombras */
+            *, *::before, *::after {
+                background-color: transparent !important;
+                background-image: none !important;
+                box-shadow: none !important;
+                text-shadow: none !important;
+            }
+            /* Textos 100% pretos e legíveis */
+            h1, h2, h3, h4, p, span, li, strong, em, div {
+                color: #000000 !important;
+                -webkit-text-fill-color: #000000 !important;
+            }
+            /* Caixas e Secções com borda fina preta/cinza sob fundo branco */
+            .print-box, .bg-slate-800, .bg-slate-900, .bg-slate-900\/90, .bg-slate-800\/80 {
+                background: #ffffff !important;
+                border: 1.5px solid #000000 !important;
+                border-radius: 12px !important;
+            }
+            /* Grelha do Sequenciador no Papel Branco */
+            .grid-btn {
+                background: #ffffff !important;
+                border: 1.5px dashed #94a3b8 !important;
+                border-radius: 8px !important;
+            }
+            .neon-box-yellow, .neon-box-blue, .neon-box-red, .neon-box-orange {
+                background: #f8fafc !important;
+                border: 2.5px solid #000000 !important;
+            }
+            /* Etiquetas no papel */
+            .badge-r, .badge-l, .badge-kick1, .badge-kick2 {
+                background: #ffffff !important;
+                color: #000000 !important;
+                border: 1px solid #000000 !important;
+            }
+            /* Círculo de casa vazia visível no papel branco */
+            #row-hihatC svg circle[stroke="#fff"],
+            #row-snare svg circle[stroke="#fff"],
+            #row-kick svg circle[stroke="#fff"] {
+                stroke: #94a3b8 !important;
+            }
+            /* Infográfico SVG com Fundo Branco e Linhas Escuras na Impressão */
+            #svg-info-container {
+                background: #ffffff !important;
+                border: 1.5px solid #000000 !important;
+            }
+            .print-svg-bg, .print-svg-card {
+                fill: #ffffff !important;
+                stroke: #000000 !important;
+            }
+            .print-svg-SoftBox {
+                fill: #f8fafc !important;
+                stroke: #334155 !important;
+            }
+            #svg-info-container text {
+                fill: #000000 !important;
+            }
+            .print-break {
+                page-break-inside: avoid;
+                margin-bottom: 14px !important;
+            }
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center p-4 md:p-8" onload="initPage()">
+<body class="min-h-screen flex flex-col items-center p-2 sm:p-4 md:p-8" onload="initPage()">
 
-    <!-- TOP BAR: RETURN TO MENU & LANGUAGES -->
-    <div class="w-full max-w-6xl flex flex-col-reverse sm:flex-row justify-between items-center gap-4 mb-6">
+    <!-- CABEÇALHO EXCLUSIVO DE IMPRESSÃO A4 (Só aparece na folha impressa / PDF) -->
+    <div class="hidden print-only w-full max-w-5xl border-b-2 border-black pb-2 mb-4">
+        <div class="flex justify-between items-center text-xs font-bold">
+            <span>🥁 DRUM KIDS - FOLHA DE ESTUDO A4 (LIÇÃO 6: BUMBO DUPLO / WE WILL ROCK YOU)</span>
+            <span>ALUNO(A): ___________________________________ DATA: ___/___/2026</span>
+        </div>
+    </div>
+
+    <!-- BARRA SUPERIOR: MENU, IMPRIMIR & IDIOMAS -->
+    <div class="w-full max-w-6xl flex flex-col-reverse sm:flex-row justify-between items-center gap-4 mb-6 no-print">
         
-        <!-- BACK TO MENU BUTTON -->
-        <a href="https://espaco-liberdade.github.io/drumkids" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border-2 border-slate-600 px-6 py-3 rounded-2xl font-bold transition-all flex items-center gap-3 fun-font text-xl shadow-lg">
-            <span>👈</span> <span id="t-backBtn">BACK TO MENU</span>
-        </a>
+        <div class="flex gap-2">
+            <a href="https://espaco-liberdade.github.io/drumkids" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border-2 border-slate-600 px-4 md:px-6 py-3 rounded-2xl font-bold transition-all flex items-center gap-2 fun-font text-lg md:text-xl shadow-lg">
+                <span>👈</span> <span id="t-backBtn">SUMÁRIO</span>
+            </a>
+            
+            <button onclick="window.print()" class="bg-orange-500 hover:bg-orange-400 text-slate-950 border-2 border-orange-200 px-4 py-3 rounded-2xl font-extrabold transition-all flex items-center gap-2 fun-font text-lg shadow-lg" title="Imprimir em Fundo Branco A4">
+                <span>🖨️</span> <span id="t-printBtn">IMPRIMIR (A4)</span>
+            </button>
+        </div>
 
-        <!-- LANGUAGES (Ordem Alfabética com FlagCDN) -->
+        <!-- Bandeiras de Idioma (Inicia em Português Ativo) -->
         <div class="flex justify-end gap-2">
-            <button onclick="setLanguage('de')" id="lang-de" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center">
+            <button onclick="setLanguage('de')" id="lang-de" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center" title="Deutsch">
                 <img src="https://flagcdn.com/w40/de.png" alt="Deutsch" class="w-6 h-auto rounded-sm">
             </button>
-            <button onclick="setLanguage('en')" id="lang-en" class="lang-active border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center">
+            <button onclick="setLanguage('en')" id="lang-en" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center" title="English">
                 <img src="https://flagcdn.com/w40/us.png" alt="English" class="w-6 h-auto rounded-sm">
             </button>
-            <button onclick="setLanguage('es')" id="lang-es" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center">
+            <button onclick="setLanguage('es')" id="lang-es" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center" title="Español">
                 <img src="https://flagcdn.com/w40/es.png" alt="Español" class="w-6 h-auto rounded-sm">
             </button>
-            <button onclick="setLanguage('it')" id="lang-it" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center">
+            <button onclick="setLanguage('it')" id="lang-it" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center" title="Italiano">
                 <img src="https://flagcdn.com/w40/it.png" alt="Italiano" class="w-6 h-auto rounded-sm">
             </button>
-            <button onclick="setLanguage('pt')" id="lang-pt" class="lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center">
+            <button onclick="setLanguage('pt')" id="lang-pt" class="lang-active border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center" title="Português">
                 <img src="https://flagcdn.com/w40/br.png" alt="Português" class="w-6 h-auto rounded-sm">
             </button>
         </div>
     </div>
 
-    <!-- HEADER -->
-    <header class="text-center w-full max-w-4xl mb-8">
-        <h1 id="t-title" class="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-500 to-red-500 fun-font mb-3 drop-shadow-lg">
-            Lesson 6: Double Kick
+    <!-- CABEÇALHO -->
+    <header class="text-center w-full max-w-4xl mb-6">
+        <h1 id="t-title" class="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-400 to-red-500 fun-font mb-2 drop-shadow-lg">
+            Lição 6: Bumbo Duplo
         </h1>
-        <p id="t-subtitle" class="text-slate-400 font-bold uppercase tracking-widest text-sm md:text-base">
-            The famous "We Will Rock You" beat!
+        <p id="t-subtitle" class="text-slate-300 font-bold uppercase tracking-widest text-sm md:text-base flex items-center justify-center gap-2">
+            <span>🔥</span> A lendária batida de estádio de "We Will Rock You"!
         </p>
     </header>
 
-    <!-- Painel Superior: Luzes e BPM -->
-    <div class="w-full max-w-4xl flex flex-col md:flex-row gap-4 justify-between items-stretch mb-6">
+    <!-- PAINEL SUPERIOR: LUZES E BPM (NO PRINT) -->
+    <div class="w-full max-w-5xl flex flex-col lg:flex-row gap-4 justify-between items-stretch mb-6 no-print">
         
-        <!-- Indicador de Pulso (Visual) -->
-        <div class="bg-slate-900/80 border border-slate-700 p-3 md:p-4 rounded-2xl flex-1 flex justify-center items-center gap-4 md:gap-6 shadow-inner">
-            <div class="text-right">
-                <span id="t-tempo" class="text-[10px] md:text-xs font-bold text-slate-400 uppercase block">Tempo</span>
-                <span id="beat-counter" class="text-2xl md:text-3xl font-bold fun-font text-white">1</span>
+        <!-- Indicador de Pulso + Monitor de Bumbo Duplo (BUM-BUM ➔ TÁ!) -->
+        <div class="bg-slate-900/90 border-2 border-slate-700 p-3 md:p-4 rounded-2xl flex-1 flex flex-col justify-between gap-3 shadow-inner">
+            <div class="flex justify-around items-center">
+                <div class="text-left">
+                    <span id="t-tempo" class="text-[10px] md:text-xs font-bold text-slate-400 uppercase block">Tempo</span>
+                    <span id="beat-counter" class="text-2xl md:text-3xl font-bold fun-font text-orange-400">1</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div id="light-1" class="indicator-idle w-6 h-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-[10px] font-bold transition-all duration-75">1</div>
+                    <div id="light-2" class="indicator-idle w-6 h-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-[10px] font-bold transition-all duration-75">2</div>
+                    <div id="light-3" class="indicator-idle w-6 h-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-[10px] font-bold transition-all duration-75">3</div>
+                    <div id="light-4" class="indicator-idle w-6 h-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-[10px] font-bold transition-all duration-75">4</div>
+                </div>
             </div>
-            <div id="light-1" class="indicator-idle w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-slate-600 transition-all duration-75"></div>
-            <div id="light-2" class="indicator-idle w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-slate-600 transition-all duration-75"></div>
-            <div id="light-3" class="indicator-idle w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-slate-600 transition-all duration-75"></div>
-            <div id="light-4" class="indicator-idle w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-slate-600 transition-all duration-75"></div>
+
+            <!-- Monitor Interativo: 1º Bumbo vs 2º Bumbo Rápido ('e') vs Caixa -->
+            <div class="bg-slate-800/90 rounded-xl p-2 border border-slate-700 flex items-center justify-between px-3">
+                <div class="flex items-center gap-1.5">
+                    <span id="double-tag-k1" class="px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all">🦶 BUM (1/3)</span>
+                    <span id="double-tag-k2" class="px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all">⚡ BUM! (e!)</span>
+                </div>
+                <div id="stadium-status-display" class="fun-font font-bold text-xs md:text-sm text-orange-400 tracking-wider">
+                    🔥 WE WILL ROCK YOU
+                </div>
+            </div>
         </div>
 
-        <!-- Controles Principais -->
-        <div class="bg-slate-800/90 backdrop-blur-md p-3 md:p-4 rounded-2xl shadow-xl flex-2 border border-slate-700 flex flex-wrap gap-3 md:gap-4 justify-center items-center relative">
+        <!-- Controlos Principais -->
+        <div class="bg-slate-800/90 backdrop-blur-md p-3 md:p-4 rounded-2xl shadow-xl flex-[2] border-2 border-slate-700 flex flex-wrap gap-3 justify-center items-center relative">
             
             <div id="t-iphone" class="absolute -top-3 right-4 bg-red-600 text-white text-[9px] md:text-[10px] font-bold px-2 py-0.5 rounded-full shadow-lg uppercase tracking-wider animate-pulse">
                 📱 Som iOS: Desative o Silencioso
             </div>
 
-            <button id="playBtn" class="bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 text-white px-5 py-2 md:px-6 md:py-3 rounded-xl font-bold shadow-lg transform active:scale-95 transition flex items-center gap-2 fun-font text-lg md:text-xl min-w-[120px] justify-center">
-                <span id="playIcon">▶</span> <span id="t-play">TOCAR</span>
-            </button>
+            <div class="flex gap-2">
+                <button id="playBtn" class="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white px-5 py-2 md:px-6 md:py-3 rounded-xl font-black shadow-lg transform active:scale-95 transition flex items-center gap-2 fun-font text-lg md:text-xl min-w-[115px] justify-center">
+                    <span id="playIcon">▶</span> <span id="t-play">TOCAR</span>
+                </button>
 
-            <!-- Controle de BPM -->
-            <div class="flex flex-col items-center bg-slate-900/50 px-3 py-2 rounded-xl border border-slate-700 flex-1 min-w-[200px]">
-                <div class="flex items-center gap-2 w-full justify-between mb-1 md:mb-2">
+                <!-- Botão Passo a Passo (Treinador Lento) -->
+                <button id="stepBtn" onclick="stepForward()" class="bg-slate-700 hover:bg-orange-900/60 text-orange-300 border-2 border-orange-500/50 px-3 py-2 md:px-4 md:py-3 rounded-xl font-bold shadow-lg transform active:scale-95 transition flex flex-col items-center justify-center" title="Treinador Passo a Passo">
+                    <span class="text-base md:text-lg leading-none">👣</span>
+                    <span id="t-stepBtn" class="text-[9px] md:text-[10px] uppercase tracking-wider mt-0.5">Passo</span>
+                </button>
+            </div>
+
+            <!-- Controlo de BPM com 3 Músicas Famosas -->
+            <div class="flex flex-col items-center bg-slate-900/50 px-3 py-2 rounded-xl border border-slate-700 flex-1 min-w-[190px]">
+                <div class="flex items-center gap-2 w-full justify-between mb-1">
                     <label id="t-speed" class="text-[9px] md:text-[10px] text-slate-400 uppercase tracking-wider font-bold">Velocidade (BPM)</label>
                     <span id="bpmDisplay" class="font-mono text-lg md:text-xl font-bold text-orange-400 bg-slate-800 px-2 rounded">81</span>
                 </div>
                 
                 <div class="flex items-center gap-2 mb-2 w-full">
                     <span class="text-xs">🐢</span>
-                    <input type="range" id="bpm" min="40" max="180" value="81" class="flex-1 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500">
+                    <input type="range" id="bpm" min="50" max="150" value="81" class="flex-1 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500">
                     <span class="text-xs">🐇</span>
                 </div>
 
                 <div class="flex gap-1 md:gap-2 w-full justify-between">
-                    <button onclick="setBPM(60)" class="text-[10px] md:text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-300 transition flex-1 text-center font-bold">60 <span id="t-slow">Lento</span></button>
-                    <button onclick="setBPM(81)" class="text-[10px] md:text-xs bg-orange-900/50 hover:bg-orange-800/80 border border-orange-700/50 px-2 py-1 rounded text-orange-300 transition flex-1 text-center font-bold">81 <span id="t-med">We Will Rock You</span></button>
-                    <button onclick="setBPM(100)" class="text-[10px] md:text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-300 transition flex-1 text-center font-bold">100 <span id="t-fast">Rápido</span></button>
+                    <button onclick="setBPM(81)" class="text-[10px] md:text-xs bg-orange-900/50 hover:bg-orange-800/80 border border-orange-700/50 px-2 py-1 rounded text-orange-300 transition flex-1 text-center font-bold">81 <span id="t-slow">Queen</span></button>
+                    <button onclick="setBPM(105)" class="text-[10px] md:text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-300 transition flex-1 text-center font-bold">105 <span id="t-med">Linkin Park</span></button>
+                    <button onclick="setBPM(109)" class="text-[10px] md:text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded text-slate-300 transition flex-1 text-center font-bold">109 <span id="t-fast">Aerosmith</span></button>
                 </div>
             </div>
 
-            <!-- Botão Metrônomo Sonoro -->
+            <!-- Botão Metrónomo -->
             <button id="metronomeBtn" onclick="toggleMetronome()" class="bg-slate-700 border-2 border-slate-600 hover:bg-slate-600 text-white px-3 py-2 md:px-4 rounded-xl font-bold shadow transition flex flex-col items-center justify-center h-full">
                 <span class="text-base md:text-lg">⏱️</span> 
                 <span id="t-click" class="text-[8px] md:text-[10px] uppercase">Click</span>
@@ -141,156 +274,313 @@
         </div>
     </div>
 
-    <!-- SEQUENCIADOR (GRID) 3 LINHAS -->
-    <div class="bg-slate-800 p-2 md:p-6 rounded-2xl md:rounded-[3rem] shadow-2xl border-4 border-slate-700 w-full max-w-4xl relative mb-8">
+    <!-- BARRA DE EXPLICAÇÃO EM TEMPO REAL DO TREINADOR PASSO-A-PASSO -->
+    <div id="coach-banner" class="w-full max-w-5xl bg-gradient-to-r from-orange-950 via-slate-900 to-red-950 border-2 border-orange-500/40 rounded-2xl p-3 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg no-print">
+        <div class="flex items-center gap-3">
+            <span class="text-2xl md:text-3xl">🤖</span>
+            <div>
+                <span id="t-coachTitle" class="text-[10px] uppercase tracking-widest text-orange-400 font-black block">Treinador Interativo de Bumbo Duplo:</span>
+                <p id="coach-message" class="text-xs md:text-sm text-white font-bold">Clica em "👣 Passo" para veres como o pé direito dá dois toques rápidos (1 + e) antes da Caixa!</p>
+            </div>
+        </div>
+        <div class="flex gap-2 flex-shrink-0">
+            <span class="badge-kick1 px-2 py-1 rounded-md text-[10px] md:text-xs font-black" id="t-legendK1">1 / 3 = 1º Bumbo</span>
+            <span class="badge-kick2 px-2 py-1 rounded-md text-[10px] md:text-xs font-black" id="t-legendK2">e! = 2º Bumbo Rápido</span>
+        </div>
+    </div>
+
+    <!-- SEQUENCIADOR DE 8 PASSOS (1 e 2 e 3 e 4 e) -->
+    <div class="bg-slate-800 p-3 sm:p-5 md:p-6 rounded-2xl md:rounded-[2.5rem] shadow-2xl border-4 border-slate-700 w-full max-w-5xl relative mb-8 print-break print-box">
         <div class="w-full">
             
-            <div class="flex justify-between items-end mb-4 ml-[70px] md:ml-[140px] pr-1 md:pr-2">
-                <span id="t-markers" class="text-[9px] md:text-xs text-slate-500 font-bold">MARCADORES DE TEMPO:</span>
+            <!-- Seletor Pedagógico de Nível (Etapa 1 vs Etapa 2) -->
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-4 ml-0 md:ml-[115px] pr-1 no-print">
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="loadStage1()" id="btn-stage1" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl border-2 border-transparent transition flex items-center gap-1">
+                        <span>1️⃣</span> <span id="t-stage1Btn">Etapa 1: Estádio Queen (Só Bumbo Duplo + Caixa)</span>
+                    </button>
+                    <button onclick="loadLesson6()" id="btn-stage2" class="bg-orange-900/60 text-orange-200 border-2 border-orange-400 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1 shadow-md">
+                        <span>2️⃣</span> <span id="t-stage2Btn">Etapa 2: Bateria Completa (Com Chimbal!)</span>
+                    </button>
+                </div>
+
                 <div class="flex gap-2">
-                    <button onclick="loadLesson6()" class="text-orange-400 hover:text-orange-300 hover:bg-orange-900/30 text-[9px] md:text-xs font-bold border border-orange-900/50 px-3 py-1 rounded-lg transition"><span id="t-restore">RESTAURAR AULA</span></button>
-                    <button onclick="clearGrid()" class="text-red-400 hover:text-red-300 hover:bg-red-900/30 text-[9px] md:text-xs font-bold border border-red-900/50 px-3 py-1 rounded-lg transition"><span id="t-clear">LIMPAR</span></button>
+                    <button onclick="loadLesson6()" class="text-orange-400 hover:text-orange-300 hover:bg-orange-900/30 text-[9px] md:text-xs font-bold border border-orange-900/50 px-2.5 py-1 rounded-lg transition"><span id="t-restore">RESTAURAR</span></button>
+                    <button onclick="clearGrid()" class="text-red-400 hover:text-red-300 hover:bg-red-900/30 text-[9px] md:text-xs font-bold border border-red-900/50 px-2.5 py-1 rounded-lg transition"><span id="t-clear">LIMPAR</span></button>
                 </div>
             </div>
 
-            <!-- Marcadores de Tempo -->
-            <div class="flex mb-4 ml-[70px] md:ml-[140px] border-b-4 border-slate-600 pb-2">
-                <div class="flex-1 text-center text-slate-300 font-bold text-lg md:text-3xl fun-font bg-slate-900/50 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">1</div>
-                <div class="flex-1 text-center text-slate-500 font-bold text-sm md:text-xl pt-2 md:pt-3 mx-0.5 md:mx-1">e</div>
-                <div class="flex-1 text-center text-slate-300 font-bold text-lg md:text-3xl fun-font bg-slate-900/50 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">2</div>
-                <div class="flex-1 text-center text-slate-500 font-bold text-sm md:text-xl pt-2 md:pt-3 mx-0.5 md:mx-1">e</div>
-                <div class="flex-1 text-center text-slate-300 font-bold text-lg md:text-3xl fun-font bg-slate-900/50 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">3</div>
-                <div class="flex-1 text-center text-slate-500 font-bold text-sm md:text-xl pt-2 md:pt-3 mx-0.5 md:mx-1">e</div>
-                <div class="flex-1 text-center text-slate-300 font-bold text-lg md:text-3xl fun-font bg-slate-900/50 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">4</div>
-                <div class="flex-1 text-center text-slate-500 font-bold text-sm md:text-xl pt-2 md:pt-3 mx-0.5 md:mx-1">e</div>
+            <!-- Marcadores de Tempo (Destacando 1-e e 3-e onde caem os Bumbos Gémeos) -->
+            <div class="flex items-end mb-3 ml-[58px] sm:ml-[78px] md:ml-[118px] border-b-4 border-slate-600 pb-2">
+                <div class="flex-1 text-center font-bold text-lg sm:text-2xl md:text-3xl fun-font bg-red-950/60 text-red-300 border-b-2 border-red-500 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">1</div>
+                <div class="flex-1 text-center text-orange-300 font-black text-sm sm:text-lg md:text-xl pt-2 mx-0.5 md:mx-1 bg-orange-950/60 border-b-2 border-orange-400 rounded-t" title="2º Bumbo Rápido!">e!</div>
+                
+                <div class="flex-1 text-center font-bold text-lg sm:text-2xl md:text-3xl fun-font bg-indigo-900/60 text-indigo-300 border-b-2 border-indigo-400 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">2</div>
+                <div class="flex-1 text-center text-slate-400 font-bold text-sm sm:text-lg md:text-xl pt-2 mx-0.5 md:mx-1">e</div>
+                
+                <div class="flex-1 text-center font-bold text-lg sm:text-2xl md:text-3xl fun-font bg-red-950/60 text-red-300 border-b-2 border-red-500 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">3</div>
+                <div class="flex-1 text-center text-orange-300 font-black text-sm sm:text-lg md:text-xl pt-2 mx-0.5 md:mx-1 bg-orange-950/60 border-b-2 border-orange-400 rounded-t" title="2º Bumbo Rápido!">e!</div>
+                
+                <div class="flex-1 text-center font-bold text-lg sm:text-2xl md:text-3xl fun-font bg-indigo-900/60 text-indigo-300 border-b-2 border-indigo-400 rounded-t mx-0.5 md:mx-1 pt-1 shadow-inner">4</div>
+                <div class="flex-1 text-center text-slate-400 font-bold text-sm sm:text-lg md:text-xl pt-2 mx-0.5 md:mx-1">e</div>
             </div>
 
-            <!-- LINHA CHIMBAL -->
-            <div class="flex items-center mb-4 p-2 rounded-2xl bg-slate-900/40 border-2 border-slate-700/50">
-                <div class="w-[60px] md:w-[130px] flex-shrink-0 text-center border-r-2 border-slate-700 mr-2 md:mr-4 flex flex-col items-center justify-center">
-                    <div class="w-8 h-8 md:w-16 md:h-16 mb-1">
+            <!-- LINHA 1: CHIMBAL FECHADO -->
+            <div class="flex items-center mb-2 md:mb-3 p-1.5 md:p-2 rounded-2xl bg-slate-900/40 border-2 border-slate-700/50 print-box">
+                <div class="w-[52px] sm:w-[70px] md:w-[108px] flex-shrink-0 text-center border-r-2 border-slate-700 mr-1.5 md:mr-3 flex flex-col items-center justify-center">
+                    <div class="w-7 h-7 md:w-11 md:h-11 mb-0.5">
                         <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md"><line x1="50" y1="20" x2="50" y2="90" stroke="#9ca3af" stroke-width="4"/><ellipse cx="50" cy="45" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/><ellipse cx="50" cy="40" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/></svg>
                     </div>
-                    <span id="t-instHihat" class="text-[8px] md:text-xs font-bold text-yellow-400 uppercase hidden md:block tracking-widest">CHIMBAL</span>
+                    <span id="t-instHihatC" class="text-[6px] md:text-[9px] font-bold text-yellow-400 uppercase hidden sm:block tracking-wider">CHIMBAL</span>
                 </div>
-                <div id="row-hihatC" class="flex-1 flex gap-1 md:gap-2"></div>
+                <div id="row-hihatC" class="flex-1 flex items-center"></div>
             </div>
 
-            <!-- LINHA CAIXA -->
-            <div class="flex items-center mb-4 p-2 rounded-2xl bg-slate-900/40 border-2 border-slate-700/50">
-                <div class="w-[60px] md:w-[130px] flex-shrink-0 text-center border-r-2 border-slate-700 mr-2 md:mr-4 flex flex-col items-center justify-center">
-                    <div class="w-8 h-8 md:w-16 md:h-16 mb-1">
+            <!-- LINHA 2: CAIXA -->
+            <div class="flex items-center mb-2 md:mb-3 p-1.5 md:p-2 rounded-2xl bg-slate-900/40 border-2 border-slate-700/50 print-box">
+                <div class="w-[52px] sm:w-[70px] md:w-[108px] flex-shrink-0 text-center border-r-2 border-slate-700 mr-1.5 md:mr-3 flex flex-col items-center justify-center">
+                    <div class="w-7 h-7 md:w-11 md:h-11 mb-0.5">
                         <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md"><rect x="15" y="35" width="70" height="30" rx="3" fill="#E0E7FF" stroke="#4F46E5" stroke-width="5"/><line x1="15" y1="50" x2="85" y2="50" stroke="#4F46E5" stroke-width="2"/><line x1="30" y1="15" x2="70" y2="35" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/></svg>
                     </div>
-                    <span id="t-instSnare" class="text-[8px] md:text-xs font-bold text-indigo-400 uppercase hidden md:block tracking-widest">CAIXA</span>
+                    <span id="t-instSnare" class="text-[6px] md:text-[9px] font-bold text-indigo-400 uppercase hidden sm:block tracking-wider">CAIXA</span>
                 </div>
-                <div id="row-snare" class="flex-1 flex gap-1 md:gap-2"></div>
+                <div id="row-snare" class="flex-1 flex items-center"></div>
             </div>
 
-            <!-- LINHA BUMBO -->
-            <div class="flex items-center p-2 rounded-2xl bg-slate-900/40 border-2 border-slate-700/50">
-                <div class="w-[60px] md:w-[130px] flex-shrink-0 text-center border-r-2 border-slate-700 mr-2 md:mr-4 flex flex-col items-center justify-center">
-                    <div class="w-8 h-8 md:w-16 md:h-16 mb-1">
-                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md"><circle cx="50" cy="50" r="35" fill="#FEE2E2" stroke="#DC2626" stroke-width="6"/><rect x="55" y="60" width="10" height="25" rx="2" fill="#374151" transform="rotate(-15 55 80)"/><line x1="50" y1="50" x2="60" y2="75" stroke="#374151" stroke-width="6"/></svg>
+            <!-- LINHA 3: BUMBO DUPLO (1 + e, 3 + e) -->
+            <div class="flex items-center p-1.5 md:p-2 rounded-2xl bg-orange-950/20 border-2 border-orange-500/40 print-box">
+                <div class="w-[52px] sm:w-[70px] md:w-[108px] flex-shrink-0 text-center border-r-2 border-orange-700/50 mr-1.5 md:mr-3 flex flex-col items-center justify-center">
+                    <div class="w-7 h-7 md:w-11 md:h-11 mb-0.5">
+                        <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md"><circle cx="50" cy="50" r="35" fill="#FEE2E2" stroke="#ef4444" stroke-width="6"/><rect x="55" y="60" width="10" height="25" rx="2" fill="#374151" transform="rotate(-15 55 80)"/><line x1="50" y1="50" x2="60" y2="75" stroke="#374151" stroke-width="6"/></svg>
                     </div>
-                    <span id="t-instKick" class="text-[8px] md:text-xs font-bold text-red-400 uppercase hidden md:block tracking-widest">BUMBO</span>
+                    <span id="t-instKick" class="text-[6px] md:text-[9px] font-bold text-orange-400 uppercase hidden sm:block tracking-wider">BUMBO 2x</span>
                 </div>
-                <div id="row-kick" class="flex-1 flex gap-1 md:gap-2"></div>
+                <div id="row-kick" class="flex-1 flex items-center"></div>
             </div>
         </div>
     </div>
 
     <!-- INSTRUÇÕES E CANTO -->
-    <div class="w-full max-w-4xl bg-gradient-to-r from-slate-800 to-slate-900 border-l-4 border-orange-500 p-4 md:p-6 rounded-2xl shadow-xl gpu-accelerated mb-8">
+    <div class="w-full max-w-5xl bg-gradient-to-r from-slate-800 to-slate-900 border-l-4 border-orange-500 p-4 md:p-6 rounded-2xl shadow-xl gpu-accelerated mb-8 print-break print-box">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm md:text-base text-slate-300">
             <div>
                 <h3 class="text-white font-bold fun-font text-xl md:text-2xl mb-4 flex items-center gap-2">
                     <span class="mr-2">💡</span><span id="t-howRead">COMO LER ESTA PARTITURA</span>
                 </h3>
-                <ul class="space-y-4">
-                    <li class="flex items-center gap-3">
-                        <svg viewBox="0 0 100 100" class="w-8 h-8 flex-shrink-0"><line x1="50" y1="20" x2="50" y2="90" stroke="#9ca3af" stroke-width="4"/><ellipse cx="50" cy="45" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/><ellipse cx="50" cy="40" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/></svg>
-                        <span id="t-rule1"><strong class="text-yellow-400">Linha de Cima:</strong> O Chimbal bate em <strong>todos</strong> os quadrados.</span>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-3">
+                        <svg viewBox="0 0 100 100" class="w-6 h-6 flex-shrink-0"><circle cx="50" cy="50" r="35" fill="#FEE2E2" stroke="#ef4444" stroke-width="6"/><rect x="55" y="60" width="10" height="25" rx="2" fill="#374151" transform="rotate(-15 55 80)"/><line x1="50" y1="50" x2="60" y2="75" stroke="#374151" stroke-width="6"/></svg>
+                        <span id="t-rule1"><strong class="text-orange-400">Os Irmãos Gémeos no Bumbo:</strong> O teu Pé Direito dá <strong>DOIS toques rápidos seguidos</strong>: pisa no <strong>1</strong> e logo a seguir no <strong>'e' do 1</strong> ("BUM-BUM!"). Depois repete igualzinho no <strong>3</strong> e no <strong>'e' do 3</strong>!</span>
                     </li>
-                    <li class="flex items-center gap-3">
-                        <svg viewBox="0 0 100 100" class="w-8 h-8 flex-shrink-0"><rect x="15" y="35" width="70" height="30" rx="3" fill="#E0E7FF" stroke="#4F46E5" stroke-width="5"/><line x1="15" y1="50" x2="85" y2="50" stroke="#4F46E5" stroke-width="2"/><line x1="30" y1="15" x2="70" y2="35" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/></svg>
-                        <span id="t-rule2"><strong class="text-indigo-400">Linha do Meio:</strong> A Caixa bate forte apenas nos números <strong>2</strong> e <strong>4</strong>.</span>
+                    <li class="flex items-start gap-3">
+                        <svg viewBox="0 0 100 100" class="w-6 h-6 flex-shrink-0"><rect x="15" y="35" width="70" height="30" rx="3" fill="#E0E7FF" stroke="#4F46E5" stroke-width="5"/><line x1="15" y1="50" x2="85" y2="50" stroke="#4F46E5" stroke-width="2"/><line x1="30" y1="15" x2="70" y2="35" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/></svg>
+                        <span id="t-rule2"><strong class="text-indigo-400">A Explosão na Caixa:</strong> Nos números <strong>2</strong> e <strong>4</strong>, o pé descansa e a Mão Esquerda bate forte na Caixa (<strong>TÁ!</strong>).</span>
                     </li>
-                    <li class="flex items-center gap-3">
-                        <svg viewBox="0 0 100 100" class="w-8 h-8 flex-shrink-0"><circle cx="50" cy="50" r="35" fill="#FEE2E2" stroke="#DC2626" stroke-width="6"/><rect x="55" y="60" width="10" height="25" rx="2" fill="#374151" transform="rotate(-15 55 80)"/><line x1="50" y1="50" x2="60" y2="75" stroke="#374151" stroke-width="6"/></svg>
-                        <span id="t-rule3"><strong class="text-red-400">Linha de Baixo:</strong> O Bumbo bate <strong>DUAS VEZES</strong> rápido: no 1 e no 'e' do 1. E repete no 3!</span>
+                    <li class="flex items-start gap-3">
+                        <svg viewBox="0 0 100 100" class="w-6 h-6 flex-shrink-0"><line x1="50" y1="20" x2="50" y2="90" stroke="#9ca3af" stroke-width="4"/><ellipse cx="50" cy="45" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/><ellipse cx="50" cy="40" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/></svg>
+                        <span id="t-rule3"><strong class="text-yellow-400">A Cola do Chimbal:</strong> Na Etapa 2, como o Chimbal toca em todas as casinhas, os dois bumbos batem exatamente junto com os dois primeiros toques da tua Mão Direita!</span>
                     </li>
                 </ul>
             </div>
             
-            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700 flex flex-col justify-center text-center shadow-inner">
+            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700 flex flex-col justify-center text-center shadow-inner print-box">
                 <h3 class="text-orange-400 font-bold fun-font text-xl md:text-2xl mb-2 flex items-center justify-center">
                     <span class="mr-2">🎤</span> <span id="t-vocalTitle">CANTE O RITMO:</span>
                 </h3>
-                <p id="t-vocalSub" class="text-slate-400 mb-4 text-sm italic">A melhor forma de aprender é cantando antes de tocar!</p>
-                <div class="bg-slate-900 p-4 rounded-xl border border-slate-600">
-                    <p id="t-vocalText" class="text-lg md:text-xl font-bold text-white fun-font tracking-widest leading-loose">
-                        BUM-BUM, TÁ, BUM-BUM, TÁ
+                <p id="t-vocalSub" class="text-slate-400 mb-3 text-sm italic">Canta igual à multidão no estádio em "We Will Rock You"!</p>
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-600 print-box">
+                    <p id="t-vocalText" class="text-base md:text-xl font-bold text-white fun-font tracking-wider leading-relaxed">
+                        <span class="text-red-400">BUM</span> - <span class="text-orange-400">BUM!</span>, <span class="text-indigo-400">TÁ!</span> - tss,<br>
+                        <span class="text-red-400">BUM</span> - <span class="text-orange-400">BUM!</span>, <span class="text-indigo-400">TÁ!</span> - tss
                     </p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- DICA DO PROFESSOR (TÉCNICA) -->
-    <div class="w-full max-w-4xl bg-slate-900/90 border-4 border-orange-500/50 p-6 md:p-10 rounded-[3rem] shadow-2xl mb-12">
+    <!-- INFOGRÁFICO TÉCNICO PASSO A PASSO EMBUTIDO (OTIMIZADO P/ ECRÃ E IMPRESSÃO BRANCA A4) -->
+    <div class="w-full max-w-5xl bg-slate-900 border-4 border-orange-500/60 p-4 sm:p-6 md:p-8 rounded-[2.5rem] shadow-2xl mb-10 print-break print-box">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-3 mb-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-yellow-300 fun-font flex items-center gap-2">
+                <span>📐</span> <span id="t-infoTitle">Infográfico Técnico: A Técnica do Calcanhar Levantado</span>
+            </h2>
+            
+            <div class="no-print">
+                <input type="file" id="custom-info-upload" class="hidden" accept="image/*" onchange="loadCustomInfographic(event)">
+                <button onclick="document.getElementById('custom-info-upload').click()" class="bg-slate-800 hover:bg-slate-700 text-orange-300 border border-orange-500/50 text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1.5">
+                    <span>🖼️</span> <span id="t-uploadInfoBtn">Usar Imagem Salva do Dispositivo</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="custom-info-container" class="hidden mb-4 text-center">
+            <img id="custom-info-img" src="" alt="Infográfico Aula 6" class="w-full rounded-2xl border-2 border-orange-500/40 shadow-lg max-h-[550px] object-contain mx-auto">
+            <button onclick="resetInfographic()" class="mt-2 text-xs text-red-400 hover:underline no-print" id="t-resetInfoBtn">Voltar ao Infográfico Interativo Multilíngue</button>
+        </div>
+
+        <!-- INFOGRÁFICO VETORIAL EMBUTIDO (Fundo escuro no ecrã, Fundo 100% Branco na Impressão A4) -->
+        <div id="svg-info-container" class="w-full bg-[#131c31] rounded-2xl border-2 border-slate-700 p-2 md:p-4 overflow-hidden shadow-inner">
+            <svg viewBox="0 0 1000 520" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                <!-- Fundo Geral -->
+                <rect class="print-svg-bg" x="0" y="0" width="1000" height="520" rx="18" fill="#0f172a"/>
+                <line x1="490" y1="20" x2="490" y2="500" stroke="#f97316" stroke-width="3" stroke-dasharray="6 6" opacity="0.45"/>
+
+                <!-- ========================================================= -->
+                <!-- QUADRO 1: TÉCNICA HEEL-UP (CALCANHAR LEVANTADO) ESQUERDA  -->
+                <!-- ========================================================= -->
+                <rect class="print-svg-card" x="20" y="35" width="450" height="465" rx="18" fill="#1e293b" stroke="#f97316" stroke-width="3"/>
+                <rect class="print-svg-card" x="45" y="18" width="400" height="36" rx="10" fill="#0f172a" stroke="#f97316" stroke-width="2.5"/>
+                <text id="svg-p1-title" x="245" y="42" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">1. TÉCNICA DO CALCANHAR LEVANTADO (HEEL-UP)</text>
+
+                <!-- Desenho Lateral do Pedal do Bumbo + Pé com Calcanhar no Ar -->
+                <rect class="print-svg-SoftBox" x="40" y="70" width="410" height="230" rx="14" fill="#0f172a" stroke="#f97316" stroke-width="2.5"/>
+                
+                <!-- Base do Pedal -->
+                <line x1="70" y1="265" x2="365" y2="265" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+                <!-- Sapata inclinada do pedal -->
+                <line x1="95" y1="260" x2="295" y2="195" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/>
+                <!-- Batedor e Pele do Bumbo à direita -->
+                <line x1="295" y1="260" x2="315" y2="125" stroke="#cbd5e1" stroke-width="6"/>
+                <ellipse cx="318" cy="122" rx="12" ry="18" fill="#f8fafc" stroke="#ef4444" stroke-width="4"/>
+                <line x1="355" y1="85" x2="355" y2="265" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/>
+
+                <!-- Sapatilha / Pé com Calcanhar Levantado -->
+                <path d="M 105 170 L 245 202" stroke="#f97316" stroke-width="28" stroke-linecap="round"/>
+                <circle cx="245" cy="202" r="14" fill="#fde047"/>
+                <!-- Seta indicando Calcanhar no Ar -->
+                <line x1="105" y1="195" x2="105" y2="250" stroke="#facc15" stroke-width="3" stroke-dasharray="4 3"/>
+                <text id="svg-p1-heel" x="125" y="138" text-anchor="middle" fill="#fde047" font-family="Fredoka, sans-serif" font-weight="700" font-size="15">1. Calcanhar no AR! ⬆</text>
+                <text id="svg-p1-ball" x="235" y="245" text-anchor="middle" fill="#fdba74" font-family="Fredoka, sans-serif" font-weight="700" font-size="14">2. Ponta do pé quica 2x!</text>
+                <text x="395" y="135" text-anchor="middle" fill="#f87171" font-family="Fredoka, sans-serif" font-weight="700" font-size="18">BUM-BUM!</text>
+
+                <!-- Resumo Quadro 1 -->
+                <rect class="print-svg-SoftBox" x="40" y="318" width="410" height="162" rx="14" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                <text id="svg-p1-boxTitle" x="245" y="350" text-anchor="middle" fill="#fb923c" font-family="Fredoka, sans-serif" font-weight="700" font-size="17">Como dar 2 toques tão rápidos com o pé?</text>
+                <text id="svg-p1-boxL1" x="245" y="382" text-anchor="middle" fill="#cbd5e1" font-family="Nunito, sans-serif" font-weight="700" font-size="13.5">Se deixares o calcanhar colado no chão, o pé fica lento.</text>
+                <text id="svg-p1-boxL2" x="245" y="410" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-weight="900" font-size="14">Levanta ligeiramente o calcanhar e usa a ponta do pé</text>
+                <text id="svg-p1-boxL3" x="245" y="438" text-anchor="middle" fill="#fde047" font-family="Nunito, sans-serif" font-weight="800" font-size="14">como uma mola para dar dois saltinhos rápidos ("BUM-BUM")!</text>
+
+                <!-- ========================================================= -->
+                <!-- QUADRO 2: OS IRMÃOS GÉMEOS (1 + e ➔ 2) (TOPO DIREITA)     -->
+                <!-- ========================================================= -->
+                <rect class="print-svg-card" x="515" y="35" width="465" height="215" rx="18" fill="#1e293b" stroke="#ef4444" stroke-width="3"/>
+                <rect class="print-svg-card" x="545" y="18" width="405" height="36" rx="10" fill="#0f172a" stroke="#ef4444" stroke-width="2.5"/>
+                <text id="svg-p2-title" x="747" y="42" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">2. OS IRMÃOS GÉMEOS: 1 + e (BUM-BUM) ➔ 2 (TÁ!)</text>
+
+                <g transform="translate(538, 75)">
+                    <!-- Bloco 1: 1º Bumbo -->
+                    <rect class="print-svg-SoftBox" x="0" y="0" width="118" height="145" rx="14" fill="#0f172a" stroke="#ef4444" stroke-width="2.5"/>
+                    <text x="59" y="32" text-anchor="middle" fill="#f87171" font-family="Fredoka, sans-serif" font-weight="700" font-size="22">1</text>
+                    <circle cx="59" cy="80" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="4"/>
+                    <text id="svg-p2-b1" x="59" y="128" text-anchor="middle" fill="#fca5a5" font-family="Fredoka, sans-serif" font-weight="700" font-size="15">1º BUM</text>
+
+                    <!-- Bloco 1e: 2º Bumbo Rápido -->
+                    <rect class="print-svg-SoftBox" x="132" y="0" width="118" height="145" rx="14" fill="#431407" stroke="#f97316" stroke-width="3"/>
+                    <text x="191" y="32" text-anchor="middle" fill="#fb923c" font-family="Fredoka, sans-serif" font-weight="700" font-size="22">e!</text>
+                    <circle cx="191" cy="80" r="22" fill="#ffedd5" stroke="#ea580c" stroke-width="4"/>
+                    <text id="svg-p2-b2" x="191" y="128" text-anchor="middle" fill="#fdba74" font-family="Fredoka, sans-serif" font-weight="700" font-size="15">2º BUM!</text>
+
+                    <!-- Seta -->
+                    <text x="268" y="82" text-anchor="middle" fill="#fde047" font-family="Fredoka, sans-serif" font-weight="700" font-size="24">➔</text>
+
+                    <!-- Bloco 2: Caixa Forte -->
+                    <rect class="print-svg-SoftBox" x="288" y="0" width="130" height="145" rx="14" fill="#0f172a" stroke="#6366f1" stroke-width="3"/>
+                    <text x="353" y="32" text-anchor="middle" fill="#818cf8" font-family="Fredoka, sans-serif" font-weight="700" font-size="22">2</text>
+                    <rect x="318" y="62" width="70" height="32" rx="5" fill="#e0e7ff" stroke="#4f46e5" stroke-width="4"/>
+                    <text id="svg-p2-b3" x="353" y="128" text-anchor="middle" fill="#a5b4fc" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">TÁ! (CAIXA)</text>
+                </g>
+
+                <!-- ========================================================= -->
+                <!-- QUADRO 3: DO ESTÁDIO P/ A BATERIA COMPLETA (BAIXO DIREITA)-->
+                <!-- ========================================================= -->
+                <rect class="print-svg-card" x="515" y="275" width="465" height="225" rx="18" fill="#1e293b" stroke="#eab308" stroke-width="3"/>
+                <rect class="print-svg-card" x="545" y="258" width="405" height="36" rx="10" fill="#0f172a" stroke="#eab308" stroke-width="2.5"/>
+                <text id="svg-p3-title" x="747" y="282" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">3. DO ESTÁDIO PARA A BATERIA COMPLETA</text>
+
+                <g transform="translate(545, 310)">
+                    <rect class="print-svg-SoftBox" x="10" y="5" width="385" height="115" rx="14" fill="#0f172a" stroke="#eab308" stroke-width="2.5"/>
+                    <text id="svg-p3-step1" x="202" y="38" text-anchor="middle" fill="#fb923c" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">ETAPA 1 (ESTÁDIO): Pé-Pé-Mão (BUM-BUM-TÁ!)</text>
+                    <text id="svg-p3-step1Sub" x="202" y="62" text-anchor="middle" fill="#ffffff" font-family="Nunito, sans-serif" font-weight="800" font-size="13.5">Treina primeiro sem o Chimbal até o pé duplo sair limpo.</text>
+                    <text id="svg-p3-step2" x="202" y="95" text-anchor="middle" fill="#fde047" font-family="Fredoka, sans-serif" font-weight="700" font-size="16">ETAPA 2 (COMPLETO): Liga a Mão Direita no Chimbal!</text>
+                </g>
+
+                <text id="svg-p3-bottomText" x="747" y="472" text-anchor="middle" fill="#fde047" font-family="Nunito, sans-serif" font-weight="900" font-size="14">Os 2 bumbos caem coladinhos com os 2 primeiros Chimbais!</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- DICA DO PROFESSOR (TÉCNICA AVANÇADA PARA CRIANÇAS) -->
+    <div class="w-full max-w-5xl bg-slate-900/90 border-4 border-orange-500/50 p-6 md:p-10 rounded-[3rem] shadow-2xl mb-12 print-break print-box">
         <h2 class="text-3xl md:text-4xl font-bold text-orange-400 fun-font mb-6 text-center flex justify-center items-center gap-3">
             <span class="mr-2">👨‍🏫</span> <span id="t-tipTitle">Dicas do Professor</span>
         </h2>
         
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="bg-slate-800/80 p-6 rounded-3xl border border-slate-600 shadow-lg hover:border-orange-400 transition-colors">
-                <div class="text-5xl mb-4 text-center">🦶</div>
-                <h3 id="t-tip1" class="text-xl font-bold text-white mb-3 text-center">Técnica do Calcanhar (Heel Up)</h3>
-                <p id="t-tip1Desc" class="text-slate-300 text-sm leading-relaxed text-justify">Para dar essas duas batidas de bumbo muito rápidas (BUM-BUM), não deixe o calcanhar encostado no chão! Levante o calcanhar do pé direito e use a ponta do pé para "quicar" no pedal rapidamente.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-slate-800/80 p-6 rounded-3xl border border-slate-600 shadow-lg print-box">
+                <div class="text-5xl mb-3 text-center">🦶</div>
+                <h3 id="t-tip1" class="text-lg font-bold text-white mb-2 text-center">1. Calcanhar Levantado</h3>
+                <p id="t-tip1Desc" class="text-slate-300 text-xs md:text-sm leading-relaxed text-justify">Para conseguires dar duas batidas rápidas de Bumbo (<strong>BUM-BUM</strong>), não deixes o calcanhar colado ao chão! Levanta um pouco o calcanhar direito e usa a ponta do pé como uma mola.</p>
             </div>
             
-            <div class="bg-slate-800/80 p-6 rounded-3xl border border-slate-600 shadow-lg hover:border-orange-400 transition-colors">
-                <div class="text-5xl mb-4 text-center">🧘</div>
-                <h3 id="t-tip2" class="text-xl font-bold text-white mb-3 text-center">Relaxe a Perna</h3>
-                <p id="t-tip2Desc" class="text-slate-300 text-sm leading-relaxed text-justify">Quando tentamos fazer algo rápido, nosso corpo tende a ficar tenso. Respire fundo. O segundo toque do bumbo deve ser um reflexo leve, você não precisa afundar o pé no chão com força bruta.</p>
+            <div class="bg-slate-800/80 p-6 rounded-3xl border border-slate-600 shadow-lg print-box">
+                <div class="text-5xl mb-3 text-center">🧘</div>
+                <h3 id="t-tip2" class="text-lg font-bold text-white mb-2 text-center">2. Perna Relaxada</h3>
+                <p id="t-tip2Desc" class="text-slate-300 text-xs md:text-sm leading-relaxed text-justify">Quando tentamos tocar duas notas rápidas no pedal, a perna quer ficar dura. Respira fundo! O segundo toque no <strong>'e'</strong> é leve e aproveita o retorno da mola do pedal.</p>
+            </div>
+
+            <div class="bg-slate-800/80 p-6 rounded-3xl border border-slate-600 shadow-lg print-box">
+                <div class="text-5xl mb-3 text-center">🖨️</div>
+                <h3 id="t-tip3" class="text-lg font-bold text-white mb-2 text-center">3. Imprime em Fundo Branco</h3>
+                <p id="t-tip3Desc" class="text-slate-300 text-xs md:text-sm leading-relaxed text-justify">Clica em <strong>"🖨️ IMPRIMIR (A4)"</strong> lá em cima! A folha sai com fundo 100% branco e letras pretas nítidas para poupar tinta e estudares na bateria.</p>
             </div>
         </div>
     </div>
 
-    <!-- SOBRE A AULA -->
-    <div class="w-full max-w-4xl bg-slate-800/80 border border-slate-700 p-4 md:p-8 rounded-3xl shadow-xl gpu-accelerated mb-12">
+    <!-- SOBRE A AULA (MÚSICAS FAMOSAS E BPM EXATO PARA TREINAR) -->
+    <div class="w-full max-w-5xl bg-slate-800/80 border border-slate-700 p-4 md:p-8 rounded-3xl shadow-xl gpu-accelerated mb-8 print-break print-box">
         <h3 class="text-white font-bold fun-font text-2xl md:text-3xl mb-6 flex items-center gap-3 border-b border-slate-700 pb-3">
-            <span class="mr-2">📖</span> <span id="t-aboutTitle">Sobre esta Aula</span>
+            <span class="mr-2">🧒</span> <span id="t-aboutTitle">Conversa de Baterista: Que Músicas Tocar?</span>
         </h3>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm md:text-base text-slate-300 leading-relaxed">
             
             <div class="space-y-5">
                 <div>
-                    <h4 id="t-aboutDesc1" class="text-orange-400 font-bold mb-1 uppercase tracking-wider">A Evolução da Base</h4>
-                    <p id="t-aboutDesc1Text">Ao adicionar um segundo toque no bumbo logo no início do compasso, criamos um ritmo que soa imponente e pesado, perfeito para animar multidões em estádios.</p>
+                    <h4 id="t-aboutDesc1" class="text-orange-400 font-bold mb-1 uppercase tracking-wider">O Hino dos Estádios!</h4>
+                    <p id="t-aboutDesc1Text">Em 1977, a banda <strong>Queen</strong> criou uma batida tão poderosa que até hoje milhões de pessoas batem os pés no chão e batem palmas nos estádios de futebol do mundo inteiro: <strong>"Pisa-Pisa-Palma!" (BUM-BUM-TÁ!)</strong>. Agora vais fazer exatamente isso nos pedais e tambores da bateria!</p>
                 </div>
                 
                 <div>
-                    <h4 id="t-aboutDesc2" class="text-orange-400 font-bold mb-1 uppercase tracking-wider">A Referência: Queen</h4>
-                    <p id="t-aboutDesc2Text">A música "We Will Rock You" usa exatamente esse padrão: Dois toques no chão (Bumbo) e uma palma (Caixa). É um hino universal e a melhor forma de introduzir a coordenação rápida do pé para iniciantes.</p>
+                    <h4 id="t-aboutDesc2" class="text-orange-400 font-bold mb-1 uppercase tracking-wider">3 Músicas Famosas com este Ritmo e BPM!</h4>
+                    <p id="t-aboutDesc2Text">
+                        • <strong>A 81 BPM (Botão Queen):</strong> Tocas exatamente o hino mundial <em>"We Will Rock You"</em> da banda Queen (usa a Etapa 1 para tocar sem Chimbal igualzinho ao disco, ou a Etapa 2 com Chimbal)!<br>
+                        • <strong>A 105 BPM (Botão Linkin Park):</strong> Tocas na velocidade de grandes clássicos de Rock dos anos 2000 como <em>"In The End"</em> (Linkin Park)!<br>
+                        • <strong>A 109 BPM (Botão Aerosmith):</strong> Tocas o lendário groove de abertura de <em>"Walk This Way"</em> (Aerosmith & Run-D.M.C.)!
+                    </p>
                 </div>
             </div>
 
-            <div class="bg-slate-900/50 p-6 rounded-2xl border border-yellow-500/30 flex flex-col justify-center shadow-inner">
+            <div class="bg-slate-900/50 p-6 rounded-2xl border border-orange-500/30 flex flex-col justify-center shadow-inner print-box">
                 <h4 id="t-challengeTitle" class="text-yellow-400 font-bold mb-3 uppercase tracking-wider text-lg flex items-center gap-2">
-                    🏆 O Desafio do Estádio
+                    🏆 O Desafio do Estádio Lotado
                 </h4>
                 <p id="t-challengeText" class="text-sm md:text-base">
-                    Ajuste o simulador para <strong>81 We Will Rock You</strong>. O desafio é não atrasar o segundo toque do bumbo. Eles têm que soar bem próximos, quase como irmãos gêmeos. Tente tocar 8 vezes seguidas sem errar!
+                    <strong>Missão 1:</strong> Clica em <strong>Etapa 1 (Estádio Queen)</strong> a <strong>81 BPM</strong> e toca o "BUM-BUM, TÁ!" junto com a música <em>"We Will Rock You"</em>.<br><br>
+                    <strong>Missão 2:</strong> Muda para a <strong>Etapa 2 (Bateria Completa)</strong> e mantém a Mão Direita a tocar no Chimbal sem parar enquanto o teu pé faz o Bumbo Duplo durante 8 compassos seguidos!
                 </p>
             </div>
         </div>
     </div>
 
+    <!-- BOTTOM MENU BUTTON -->
+    <div class="w-full max-w-6xl flex justify-center mb-8 mt-4 no-print">
+        <a href="https://espaco-liberdade.github.io/drumkids" class="bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 text-white border-2 border-orange-300 px-8 py-4 rounded-full font-black transition-all flex items-center gap-3 fun-font text-xl md:text-2xl shadow-[0_0_20px_rgba(249,115,22,0.4)] hover:shadow-[0_0_30px_rgba(249,115,22,0.7)] transform hover:-translate-y-1">
+            <span>🏠</span> <span id="t-backBtnBottom">VOLTAR AO MENU PRINCIPAL</span>
+        </a>
+    </div>
+
     <!-- COPYRIGHT FOOTER -->
-    <footer class="w-full max-w-5xl mt-6 mb-4 text-center border-t border-slate-800 pt-6">
+    <footer class="w-full max-w-5xl mb-4 text-center border-t border-slate-800 pt-6">
         <p id="t-footer" class="text-xs text-slate-500 font-bold tracking-widest uppercase opacity-60">
             © 2026 Olavo Galerani de Almeida. Todos os direitos reservados.
         </p>
@@ -298,37 +588,40 @@
 
     <!-- SVGs Ocultos para o Grid -->
     <div style="display:none;">
-        <svg id="svg-hihatC" viewBox="0 0 100 100" class="w-full h-full p-2 md:p-3">
+        <svg id="svg-hihatC" viewBox="0 0 100 100" class="w-full h-full p-1 md:p-2">
             <line x1="50" y1="20" x2="50" y2="90" stroke="#9ca3af" stroke-width="4"/>
             <ellipse cx="50" cy="45" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
             <ellipse cx="50" cy="40" rx="35" ry="6" fill="#fef08a" stroke="#eab308" stroke-width="3"/>
         </svg>
-        <svg id="svg-snare" viewBox="0 0 100 100" class="w-full h-full p-2 md:p-3">
+        <svg id="svg-snare" viewBox="0 0 100 100" class="w-full h-full p-1 md:p-2">
             <rect x="15" y="35" width="70" height="30" rx="3" fill="#E0E7FF" stroke="#4F46E5" stroke-width="5"/>
             <line x1="15" y1="50" x2="85" y2="50" stroke="#4F46E5" stroke-width="2"/>
             <line x1="30" y1="15" x2="70" y2="35" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/>
         </svg>
-        <svg id="svg-kick" viewBox="0 0 100 100" class="w-full h-full p-2 md:p-3">
+        <svg id="svg-kick" viewBox="0 0 100 100" class="w-full h-full p-1 md:p-2">
             <circle cx="50" cy="50" r="35" fill="#FEE2E2" stroke="#DC2626" stroke-width="6"/>
             <rect x="55" y="60" width="10" height="25" rx="2" fill="#374151" transform="rotate(-15 55 80)"/>
             <line x1="50" y1="50" x2="60" y2="75" stroke="#374151" stroke-width="6"/>
         </svg>
-        <svg id="svg-empty" viewBox="0 0 100 100" class="w-full h-full opacity-20 p-2 md:p-3">
+        <svg id="svg-empty" viewBox="0 0 100 100" class="w-full h-full opacity-25 p-1 md:p-2">
             <circle cx="50" cy="50" r="10" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 2"/>
         </svg>
     </div>
 
     <script>
         // ========================================================
-        // INIT PAGE
+        // INIT PAGE (PADRÃO INICIAL EM PORTUGUÊS 'pt')
         // ========================================================
+        let currentLang = 'pt';
+        let currentStage = 2; // 1 = Estádio Queen (Sem Chimbal), 2 = Bateria Completa (Com Chimbal)
+
         function initPage() {
-            setLanguage('en'); // Default to English
+            setLanguage('pt'); // Inicia sempre em Português por padrão!
             loadLesson6();
         }
 
         // ========================================================
-        // AUDIO ENGINE (Synthesizers)
+        // ÁUDIO E SINTETIZADORES FIÉIS AO CURSO
         // ========================================================
         let audioCtx;
         let audioUnlocked = false;
@@ -395,35 +688,82 @@
         }
 
         // ========================================================
-        // SEQUENCER STATE
+        // ESTADO DO SEQUENCIADOR DE 8 PASSOS (1 e 2 e 3 e 4 e)
         // ========================================================
         const STEPS = 8;
         let isPlaying = false; 
         let isMetronomeOn = false; 
         let currentStep = 0; 
+        let manualStepCursor = -1;
         let nextNoteTime = 0.0; 
         let bpm = 81;
         
-        let grid = { hihatC: [0,0,0,0,0,0,0,0], snare: [0,0,0,0,0,0,0,0], kick: [0,0,0,0,0,0,0,0] };
+        let grid = { 
+            hihatC: [1,1,1,1,1,1,1,1], 
+            snare:  [0,0,1,0,0,0,1,0], 
+            kick:   [1,1,0,0,1,1,0,0] 
+        };
 
         const svgHihatC = document.getElementById('svg-hihatC').outerHTML;
         const svgSnare = document.getElementById('svg-snare').outerHTML;
         const svgKick = document.getElementById('svg-kick').outerHTML;
         const svgEmpty = document.getElementById('svg-empty').outerHTML;
 
+        function getHandLabels() {
+            const map = {
+                pt: { r: 'D', l: 'E!', k1Tag: '🦶 1º BUM (1/3)', k2Tag: '⚡ 2º BUM! (e!)' },
+                en: { r: 'R', l: 'L!', k1Tag: '🦶 1st KICK (1/3)', k2Tag: '⚡ 2nd KICK! (e!)' },
+                es: { r: 'D', l: 'I!', k1Tag: '🦶 1º PUM (1/3)', k2Tag: '⚡ 2º ¡PUM! (e!)' },
+                it: { r: 'D', l: 'S!', k1Tag: '🦶 1º TUM (1/3)', k2Tag: '⚡ 2º TUM! (e!)' },
+                de: { r: 'R', l: 'L!', k1Tag: '🦶 1. BUM (1/3)', k2Tag: '⚡ 2. BUM! (e!)' }
+            };
+            return map[currentLang] || map.pt;
+        }
+
         function createRow(inst, id, activeSvg) {
-            const container = document.getElementById(id); container.innerHTML = '';
+            const container = document.getElementById(id); 
+            container.innerHTML = '';
+            const labels = getHandLabels();
+
             grid[inst].forEach((state, i) => {
-                const btn = document.createElement('button'); const isMainBeat = i % 2 === 0; 
-                let cls = "grid-btn relative w-full h-10 md:h-16 rounded-xl flex items-center justify-center border-2 md:border-4 overflow-hidden mx-0.5 md:mx-1 ";
+                const btn = document.createElement('button'); 
+                const isMainBeat = (i % 2 === 0);
+                const isSecondKick = (inst === 'kick' && !isMainBeat && state);
                 
-                // Color classes updated for Lesson 6 Theme
-                if (inst === 'hihatC') cls += state ? "neon-box-yellow bg-yellow-900/40 border-yellow-500" : (isMainBeat ? "border-slate-600 bg-slate-700/30" : "border-slate-800 bg-slate-800/50 opacity-40");
-                else if (inst === 'snare') cls += state ? "neon-box-blue bg-indigo-900/40 border-indigo-500" : (isMainBeat ? "border-slate-600 bg-slate-700/30" : "border-slate-800 bg-slate-800/50 opacity-40");
-                else if (inst === 'kick') cls += state ? "neon-box-red bg-red-900/40 border-red-500" : (isMainBeat ? "border-slate-600 bg-slate-700/30" : "border-slate-800 bg-slate-800/50 opacity-40");
+                let cls = "grid-btn relative flex-1 h-12 sm:h-15 md:h-16 rounded-xl flex items-center justify-center border-2 md:border-4 overflow-hidden mx-0.5 md:mx-1 ";
+                if (manualStepCursor === i) cls += "step-column-highlight ";
                 
-                btn.className = cls; btn.innerHTML = state ? activeSvg : svgEmpty;
-                btn.onclick = () => { grid[inst][i] ^= 1; render(); }; 
+                if (inst === 'hihatC') {
+                    cls += state ? "neon-box-yellow bg-yellow-900/40 border-yellow-400" : (isMainBeat ? "border-slate-600 bg-slate-700/40" : "border-slate-800 bg-slate-800/50 opacity-40");
+                } else if (inst === 'snare') {
+                    cls += state ? "neon-box-blue bg-indigo-900/50 border-indigo-400" : (isMainBeat ? "border-slate-600 bg-slate-700/40" : "border-slate-800 bg-slate-800/50 opacity-40");
+                } else if (inst === 'kick') {
+                    cls += state ? (isSecondKick ? "neon-box-orange bg-orange-950/60 border-orange-400" : "neon-box-red bg-red-900/40 border-red-500") : (isMainBeat ? "border-slate-600 bg-slate-700/40" : "border-slate-800 bg-slate-800/50 opacity-40");
+                }
+                
+                // Etiquetas Didáticas em cada nota ativa
+                let badgeHTML = '';
+                if (state) {
+                    if (inst === 'hihatC') {
+                        badgeHTML = `<span class="badge-r absolute top-0.5 right-0.5 text-[7px] sm:text-[9px] font-black px-1 rounded leading-tight z-10">${labels.r}</span>`;
+                    } else if (inst === 'snare') {
+                        badgeHTML = `<span class="badge-l absolute top-0.5 right-0.5 text-[7px] sm:text-[9px] font-black px-1 rounded leading-tight z-10">${labels.l}</span>`;
+                    } else if (inst === 'kick') {
+                        if (isMainBeat) {
+                            badgeHTML = `<span class="badge-kick1 absolute top-0.5 right-0.5 text-[7px] sm:text-[9px] font-black px-1 rounded leading-tight z-10">${(i/2)+1}!</span>`;
+                        } else {
+                            badgeHTML = `<span class="badge-kick2 absolute top-0.5 right-0.5 text-[7px] sm:text-[9px] font-black px-1 rounded leading-tight z-10">e!</span>`;
+                        }
+                    }
+                }
+
+                btn.className = cls; 
+                btn.innerHTML = badgeHTML + (state ? activeSvg : svgEmpty);
+                btn.onclick = () => { 
+                    initAudio();
+                    grid[inst][i] ^= 1; 
+                    render(); 
+                }; 
                 container.appendChild(btn);
             });
         }
@@ -435,41 +775,111 @@
         }
 
         function nextNote() {
-            const secondsPerBeat = 60.0 / bpm; nextNoteTime += 0.5 * secondsPerBeat; currentStep = (currentStep + 1) % STEPS;
+            const secondsPerBeat = 60.0 / bpm; 
+            nextNoteTime += 0.5 * secondsPerBeat; 
+            currentStep = (currentStep + 1) % STEPS;
         }
 
         function scheduleNote(step, time) {
             if (grid.hihatC[step]) playHiHatC(time);
+            if (grid.snare[step]) playSnare(time);
             if (grid.kick[step]) playKick(time); 
-            if (grid.snare[step]) playSnare(time); 
             
-            if (isMetronomeOn && step % 2 === 0) playClick(time, (step === 0));
-            setTimeout(() => { updateVisuals(step); }, (time - audioCtx.currentTime) * 1000);
+            if (isMetronomeOn && step % 2 === 0) {
+                playClick(time, (step === 0));
+            }
+            setTimeout(() => { updateVisuals(step); }, Math.max(0, (time - audioCtx.currentTime) * 1000));
         }
 
         function updateVisuals(step) {
-            if (step % 2 === 0) {
-                const beatNumber = (step / 2) + 1; document.getElementById('beat-counter').innerText = beatNumber;
-                for(let i=1; i<=4; i++) {
+            const isMainBeat = (step % 2 === 0);
+            const beatNumber = Math.floor(step / 2) + 1;
+
+            document.getElementById('beat-counter').innerText = isMainBeat ? beatNumber : "e!";
+            
+            if (isMainBeat) {
+                for (let i = 1; i <= 4; i++) {
                     const light = document.getElementById(`light-${i}`);
-                    if(i === beatNumber) {
-                        light.className = "metronome-active w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-yellow-200 transition-all duration-75";
-                        setTimeout(() => { light.className = "indicator-idle w-5 h-5 md:w-6 md:h-6 rounded-full border-2 border-slate-600 transition-all duration-300"; }, 150);
+                    if (i === beatNumber) {
+                        light.className = "metronome-active w-6 h-6 rounded-full border-2 flex items-center justify-center text-[10px] font-black transition-all duration-75";
+                        setTimeout(() => {
+                            light.className = "indicator-idle w-6 h-6 rounded-full border-2 border-slate-600 flex items-center justify-center text-[10px] font-bold transition-all duration-300";
+                        }, 160);
                     }
                 }
-            } else { document.getElementById('beat-counter').innerText = "&"; }
+            }
 
+            // Atualiza Monitor de Bumbo Duplo
+            const k1Tag = document.getElementById('double-tag-k1');
+            const k2Tag = document.getElementById('double-tag-k2');
+            const statusEl = document.getElementById('stadium-status-display');
+
+            if (grid.kick[step] && isMainBeat) {
+                k1Tag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-red-600 text-white scale-110 transition-all";
+                k2Tag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                statusEl.innerHTML = "🦶 1º BUM! (PISA)";
+            } else if (grid.kick[step] && !isMainBeat) {
+                k1Tag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                k2Tag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs badge-kick2 scale-110 transition-all";
+                statusEl.innerHTML = "⚡ 2º BUM! (QUICA)";
+            } else if (grid.snare[step]) {
+                k1Tag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                k2Tag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                statusEl.innerHTML = "👏 TÁ! (CAIXA)";
+            } else {
+                k1Tag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                k2Tag.className = "px-2 py-0.5 rounded-md font-black text-[10px] md:text-xs bg-slate-700 text-slate-400 transition-all";
+                statusEl.innerHTML = "👉 CHIMBAL ('e')";
+            }
+
+            // Anima quadradinhos da coluna atual
             ['hihatC', 'snare', 'kick'].forEach(inst => {
                 const el = document.getElementById(`row-${inst}`).children[step];
                 if(el) {
-                    const ob = el.style.backgroundColor; el.style.backgroundColor = 'rgba(255,255,255,0.2)';
-                    setTimeout(() => el.style.backgroundColor = ob, 100);
+                    const ob = el.style.backgroundColor; 
+                    el.style.backgroundColor = 'rgba(255,255,255,0.28)';
+                    setTimeout(() => el.style.backgroundColor = ob, 90);
                 }
                 if (el && grid[inst][step]) {
                     const svg = el.querySelector('svg');
-                    if(svg) { svg.classList.add('beat-active'); setTimeout(() => svg.classList.remove('beat-active'), 150); }
+                    if(svg) { svg.classList.add('beat-active'); setTimeout(() => svg.classList.remove('beat-active'), 130); }
                 }
             });
+
+            updateCoachMessage(step);
+        }
+
+        function updateCoachMessage(step) {
+            const t = translations[currentLang] || translations.pt;
+            const msgEl = document.getElementById('coach-message');
+            if (!msgEl) return;
+
+            if (grid.kick[step] && (step % 2 === 0)) {
+                msgEl.innerHTML = t.coachKick1;
+            } else if (grid.kick[step] && (step % 2 !== 0)) {
+                msgEl.innerHTML = t.coachKick2;
+            } else if (grid.snare[step]) {
+                msgEl.innerHTML = t.coachSnare;
+            } else {
+                msgEl.innerHTML = t.coachHH;
+            }
+        }
+
+        // Função do Botão Passo-a-Passo ("👣 Passo")
+        function stepForward() {
+            initAudio();
+            if (isPlaying) {
+                document.getElementById('playBtn').click();
+            }
+            manualStepCursor = (manualStepCursor + 1) % STEPS;
+            const now = audioCtx.currentTime;
+
+            if (grid.hihatC[manualStepCursor]) playHiHatC(now);
+            if (grid.snare[manualStepCursor]) playSnare(now);
+            if (grid.kick[manualStepCursor]) playKick(now);
+
+            render();
+            updateVisuals(manualStepCursor);
         }
 
         function scheduler() {
@@ -478,16 +888,21 @@
         }
 
         document.getElementById('playBtn').onclick = () => {
-            initAudio(); isPlaying = !isPlaying;
-            const btn = document.getElementById('playBtn'); const txt = document.getElementById('t-play'); const icon = document.getElementById('playIcon');
+            initAudio(); 
+            isPlaying = !isPlaying;
+            manualStepCursor = -1;
+            render();
+            const btn = document.getElementById('playBtn'); 
+            const txt = document.getElementById('t-play'); 
+            const icon = document.getElementById('playIcon');
             if (isPlaying) {
                 currentStep = 0; nextNoteTime = audioCtx.currentTime + 0.05; scheduler();
-                btn.classList.replace('from-green-500', 'from-red-500'); btn.classList.replace('to-emerald-600', 'to-red-700');
-                btn.classList.replace('hover:from-green-400', 'hover:from-red-400'); btn.classList.replace('hover:to-emerald-500', 'hover:to-red-600');
+                btn.classList.replace('from-orange-500', 'from-red-500'); btn.classList.replace('to-red-600', 'to-red-700');
+                btn.classList.replace('hover:from-orange-400', 'hover:from-red-400'); btn.classList.replace('hover:to-red-500', 'hover:to-red-600');
                 icon.innerText = '⏹'; txt.innerText = translations[currentLang].stop;
             } else {
-                btn.classList.replace('from-red-500', 'from-green-500'); btn.classList.replace('to-red-700', 'to-emerald-600');
-                btn.classList.replace('hover:from-red-400', 'hover:from-green-400'); btn.classList.replace('hover:to-red-600', 'hover:to-emerald-500');
+                btn.classList.replace('from-red-500', 'from-orange-500'); btn.classList.replace('to-red-700', 'to-red-600');
+                btn.classList.replace('hover:from-red-400', 'hover:from-orange-400'); btn.classList.replace('hover:to-red-600', 'hover:to-red-500');
                 icon.innerText = '▶'; txt.innerText = translations[currentLang].play; document.getElementById('beat-counter').innerText = "1";
             }
         };
@@ -495,141 +910,324 @@
         function toggleMetronome() {
             initAudio(); isMetronomeOn = !isMetronomeOn;
             const btn = document.getElementById('metronomeBtn');
-            if(isMetronomeOn) { btn.classList.add('btn-metronome-on'); btn.classList.remove('bg-slate-700'); } 
-            else { btn.classList.remove('btn-metronome-on'); btn.classList.add('bg-slate-700'); }
+            if(isMetronomeOn) { btn.classList.add('border-orange-400', 'bg-orange-900/40'); btn.classList.remove('bg-slate-700'); } 
+            else { btn.classList.remove('border-orange-400', 'bg-orange-900/40'); btn.classList.add('bg-slate-700'); }
         }
 
         function setBPM(newBpm) { bpm = newBpm; document.getElementById('bpm').value = bpm; document.getElementById('bpmDisplay').innerText = bpm; }
         document.getElementById('bpm').oninput = (e) => { setBPM(e.target.value); };
         
-        function clearGrid() { grid.hihatC.fill(0); grid.snare.fill(0); grid.kick.fill(0); render(); }
+        function clearGrid() { 
+            manualStepCursor = -1;
+            grid.hihatC.fill(0); grid.snare.fill(0); grid.kick.fill(0); 
+            render(); 
+        }
 
+        function loadCustomInfographic(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('custom-info-img').src = e.target.result;
+                document.getElementById('custom-info-container').classList.remove('hidden');
+                document.getElementById('svg-info-container').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetInfographic() {
+            document.getElementById('custom-info-container').classList.add('hidden');
+            document.getElementById('svg-info-container').classList.remove('hidden');
+        }
+
+        function updateStageButtons() {
+            const b1 = document.getElementById('btn-stage1');
+            const b2 = document.getElementById('btn-stage2');
+            if (currentStage === 1) {
+                b1.className = "bg-orange-900/60 text-orange-200 border-2 border-orange-400 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1 shadow-md";
+                b2.className = "bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl border-2 border-transparent transition flex items-center gap-1";
+            } else {
+                b2.className = "bg-orange-900/60 text-orange-200 border-2 border-orange-400 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1 shadow-md";
+                b1.className = "bg-slate-700 hover:bg-slate-600 text-slate-200 text-[10px] md:text-xs font-bold px-3 py-1.5 rounded-xl border-2 border-transparent transition flex items-center gap-1";
+            }
+        }
+
+        // Etapa 1: Estádio Queen (Só Bumbo Duplo 1+e, 3+e + Caixa 2 e 4, sem Chimbal)
+        function loadStage1() {
+            currentStage = 1;
+            manualStepCursor = -1;
+            grid.hihatC = [0,0,0,0, 0,0,0,0];
+            grid.snare  = [0,0,1,0, 0,0,1,0];
+            grid.kick   = [1,1,0,0, 1,1,0,0];
+            updateStageButtons();
+            setBPM(81);
+            render();
+        }
+
+        // Etapa 2 (Oficial Lição 6): Bateria Completa (Chimbal + Bumbo Duplo 1+e, 3+e + Caixa 2 e 4)
         function loadLesson6() {
-            // AULA 6: Double Kick (We Will Rock You pattern)
-            grid.hihatC = [1,1,1,1,1,1,1,1]; 
-            grid.snare  = [0,0,1,0,0,0,1,0]; // Caixa nos números 2 e 4
-            grid.kick   = [1,1,0,0,1,1,0,0]; // Bumbo no 1, 'e' do 1. E repete no 3.
+            currentStage = 2;
+            manualStepCursor = -1;
+            grid.hihatC = [1,1,1,1, 1,1,1,1]; 
+            grid.snare  = [0,0,1,0, 0,0,1,0]; 
+            grid.kick   = [1,1,0,0, 1,1,0,0]; 
+            updateStageButtons();
             setBPM(81);
             render();
         }
 
         // ========================================================
-        // TRANSLATIONS (i18n) - DE, EN, ES, IT, PT
+        // TRADUÇÕES (i18n) - PT (Padrão), EN, ES, IT, DE
         // ========================================================
         const translations = {
-            en: {
-                backBtn: "BACK TO MENU",
-                title: "Lesson 6: Double Kick", subtitle: "The famous 'We Will Rock You' beat!",
-                tempo: "Tempo", play: "PLAY", stop: "STOP", speed: "Speed (BPM)", click: "Click",
-                slow: "Slow", med: "We Will Rock You", fast: "Fast", iphone: "📱 iOS Sound: Silent Mode Off",
-                markers: "BEAT MARKERS:", restore: "RESTORE LESSON", clear: "CLEAR",
-                instSnare: "SNARE", instKick: "KICK DRUM", instHihat: "HI-HAT",
-                howRead: "HOW TO READ THIS SCORE",
-                rule1: "<strong class='text-yellow-400'>Top Line:</strong> The Hi-Hat continues playing on <strong>all</strong> squares.",
-                rule2: "<strong class='text-indigo-400'>Middle Line:</strong> The Snare hits hard on numbers <strong>2</strong> and <strong>4</strong>.",
-                rule3: "<strong class='text-red-400'>Bottom Line:</strong> The Kick drum hits <strong>TWICE quickly</strong>: on 1 and the 'e' of 1. Repeats on 3!",
-                vocalTitle: "SING THE RHYTHM:", vocalSub: "The best way to learn is by singing before playing!",
-                vocalText: "BOOM-BOOM, KA, BOOM-BOOM, KA",
-                tipTitle: "Teacher's Tips",
-                tip1: "Heel Up Technique", tip1Desc: "To hit those two fast kicks (BOOM-BOOM), don't leave your heel flat on the floor! Lift your right heel and use the ball of your foot to 'bounce' on the pedal quickly.",
-                tip2: "Relax the Leg", tip2Desc: "When we try to do something fast, our body gets tense. Take a deep breath. The second kick hit should be a light reflex, you don't need to smash your foot to the floor with brute force.",
-                aboutTitle: "About this Lesson",
-                aboutDesc1: "The Base Evolution", aboutDesc1Text: "By adding a second kick hit right at the beginning of the measure, we create a rhythm that sounds imposing and heavy, perfect for getting stadium crowds pumped up.",
-                aboutDesc2: "The Reference: Queen", aboutDesc2Text: "The song 'We Will Rock You' uses exactly this pattern: Two hits on the floor (Kick) and a clap (Snare). It's a universal anthem and the best way to introduce fast foot coordination for beginners.",
-                challengeTitle: "The Stadium Challenge",
-                challengeText: "Set the simulator to <strong>81 We Will Rock You</strong>. The challenge is not to delay the second kick hit. They have to sound very close together, almost like twins. Try to play 8 times in a row without making a mistake!",
-                footer: "© 2026 Olavo Galerani de Almeida. All rights reserved."
-            },
             pt: {
                 backBtn: "SUMÁRIO",
-                title: "Lição 6: Bumbo Duplo", subtitle: "A batida de 'We Will Rock You'!",
-                tempo: "Tempo", play: "TOCAR", stop: "PARAR", speed: "Velocidade (BPM)", click: "Click",
-                slow: "Lento", med: "We Will Rock You", fast: "Rápido", iphone: "📱 Som iOS: Desative o Silencioso",
-                markers: "MARCADORES DE TEMPO:", restore: "RESTAURAR AULA", clear: "LIMPAR",
-                instSnare: "CAIXA", instKick: "BUMBO", instHihat: "CHIMBAL",
+                printBtn: "IMPRIMIR (A4)",
+                backBtnBottom: "VOLTAR AO MENU PRINCIPAL",
+                title: "Lição 6: Bumbo Duplo", subtitle: "A lendária batida de estádio de 'We Will Rock You'!",
+                tempo: "Tempo", play: "TOCAR", stop: "PARAR", stepBtn: "Passo", speed: "Velocidade (BPM)", click: "Click",
+                slow: "Queen", med: "Linkin Park", fast: "Aerosmith", iphone: "📱 Som iOS: Desative o Silencioso",
+                stage1Btn: "Etapa 1: Estádio Queen (Só Bumbo Duplo + Caixa)", stage2Btn: "Etapa 2: Bateria Completa (Com Chimbal!)",
+                restore: "RESTAURAR", clear: "LIMPAR",
+                coachTitle: "Treinador Interativo de Bumbo Duplo:",
+                coachDefault: "Clica em '👣 Passo' para veres como o pé direito dá dois toques rápidos (1 + e) antes da Caixa!",
+                coachKick1: "🦶 <strong>1º BUMBO (TEMPO FORTE):</strong> Calcanhar levantado! A ponta do pé direito pisa para o primeiro golpe!",
+                coachKick2: "⚡ <strong>2º BUMBO RÁPIDO (NO 'e'!):</strong> Aproveita a mola do pedal e dá o segundo toque coladinho ('BUM-BUM!')!",
+                coachSnare: "👏 <strong>PALMA NA CAIXA (TÁ!):</strong> O pé descansa e a Mão Esquerda explode no centro da Caixa!",
+                coachHH: "👉 <strong>PAUSA DO ESTÁDIO ('e' do 2 e 4):</strong> Os pés e a caixa descansam (só o Chimbal marca na Etapa 2)!",
+                legendK1: "1! / 3! = 1º Bumbo", legendK2: "e! = 2º Bumbo Rápido",
+                instSnare: "CAIXA", instKick: "BUMBO 2x", instHihatC: "CHIMBAL",
                 howRead: "COMO LER ESTA PARTITURA",
-                rule1: "<strong class='text-yellow-400'>Linha de Cima:</strong> O Chimbal continua batendo em <strong>todos</strong> os quadrados.",
-                rule2: "<strong class='text-indigo-400'>Linha do Meio:</strong> A Caixa bate forte nos números <strong>2</strong> e <strong>4</strong>.",
-                rule3: "<strong class='text-red-400'>Linha de Baixo:</strong> O Bumbo bate <strong>DUAS VEZES rápido</strong>: no 1 e no 'e' do 1. E repete no 3!",
-                vocalTitle: "CANTE O RITMO:", vocalSub: "A melhor forma de aprender é cantando antes de tocar!",
-                vocalText: "BUM-BUM, TÁ, BUM-BUM, TÁ",
+                rule1: "<strong class='text-orange-400'>Os Irmãos Gémeos no Bumbo:</strong> O teu Pé Direito dá <strong>DOIS toques rápidos seguidos</strong>: pisa no <strong>1</strong> e logo a seguir no <strong>'e' do 1</strong> ('BUM-BUM!'). Depois repete igualzinho no <strong>3</strong> e no <strong>'e' do 3</strong>!",
+                rule2: "<strong class='text-indigo-400'>A Explosão na Caixa:</strong> Nos números <strong>2</strong> e <strong>4</strong>, o pé descansa e a Mão Esquerda bate forte na Caixa (<strong>TÁ!</strong>).",
+                rule3: "<strong class='text-yellow-400'>A Cola do Chimbal:</strong> Na Etapa 2, como o Chimbal toca em todas as casinhas, os dois bumbos batem exatamente junto com os dois primeiros toques da tua Mão Direita!",
+                vocalTitle: "CANTE O RITMO:", vocalSub: "Canta igual à multidão no estádio em 'We Will Rock You'!",
+                vocalText: "<span class='text-red-400'>BUM</span> - <span class='text-orange-400'>BUM!</span>, <span class='text-indigo-400'>TÁ!</span> - tss,<br><span class='text-red-400'>BUM</span> - <span class='text-orange-400'>BUM!</span>, <span class='text-indigo-400'>TÁ!</span> - tss",
+                infoTitle: "Infográfico Técnico: A Técnica do Calcanhar Levantado",
+                uploadInfoBtn: "Usar Imagem Salva do Dispositivo",
+                resetInfoBtn: "Voltar ao Infográfico Interativo Multilíngue",
+                svgP1Title: "1. TÉCNICA DO CALCANHAR LEVANTADO (HEEL-UP)",
+                svgP1Heel: "1. Calcanhar no AR! ⬆", svgP1Ball: "2. Ponta do pé quica 2x!",
+                svgP1BoxTitle: "Como dar 2 toques tão rápidos com o pé?",
+                svgP1BoxL1: "Se deixares o calcanhar colado no chão, o pé fica lento.",
+                svgP1BoxL2: "Levanta ligeiramente o calcanhar e usa a ponta do pé",
+                svgP1BoxL3: "como uma mola para dar dois saltinhos rápidos ('BUM-BUM')!",
+                svgP2Title: "2. OS IRMÃOS GÉMEOS: 1 + e (BUM-BUM) ➔ 2 (TÁ!)",
+                svgP2B1: "1º BUM", svgP2B2: "2º BUM!", svgP2B3: "TÁ! (CAIXA)",
+                svgP3Title: "3. DO ESTÁDIO PARA A BATERIA COMPLETA",
+                svgP3Step1: "ETAPA 1 (ESTÁDIO): Pé-Pé-Mão (BUM-BUM-TÁ!)",
+                svgP3Step1Sub: "Treina primeiro sem o Chimbal até o pé duplo sair limpo.",
+                svgP3Step2: "ETAPA 2 (COMPLETO): Liga a Mão Direita no Chimbal!",
+                svgP3BottomText: "Os 2 bumbos caem coladinhos com os 2 primeiros Chimbais!",
                 tipTitle: "Dicas do Professor",
-                tip1: "Técnica do Calcanhar (Heel Up)", tip1Desc: "Para dar essas duas batidas de bumbo muito rápidas (BUM-BUM), não deixe o calcanhar encostado no chão! Levante o calcanhar do pé direito e use a ponta do pé para 'quicar' no pedal rapidamente.",
-                tip2: "Relaxe a Perna", tip2Desc: "Quando tentamos fazer algo rápido, nosso corpo tende a ficar tenso. Respire fundo. O segundo toque do bumbo deve ser um reflexo leve, você não precisa afundar o pé no chão com força bruta.",
-                aboutTitle: "Sobre esta Aula",
-                aboutDesc1: "A Evolução da Base", aboutDesc1Text: "Ao adicionar um segundo toque no bumbo logo no início do compasso, criamos um ritmo que soa imponente e pesado, perfeito para animar multidões em estádios.",
-                aboutDesc2: "A Referência: Queen", aboutDesc2Text: "A música 'We Will Rock You' usa exatamente esse padrão: Dois toques no chão (Bumbo) e uma palma (Caixa). É um hino universal e a melhor forma de introduzir a coordenação rápida do pé para iniciantes.",
-                challengeTitle: "O Desafio do Estádio",
-                challengeText: "Ajuste o simulador para <strong>81 We Will Rock You</strong>. O desafio é não atrasar o segundo toque do bumbo. Eles têm que soar bem próximos, quase como irmãos gêmeos. Tente tocar 8 vezes seguidas sem errar!",
+                tip1: "1. Calcanhar Levantado", tip1Desc: "Para conseguires dar duas batidas rápidas de Bumbo (<strong>BUM-BUM</strong>), não deixes o calcanhar colado ao chão! Levanta um pouco o calcanhar direito e usa a ponta do pé como uma mola.",
+                tip2: "2. Perna Relaxada", tip2Desc: "Quando tentamos tocar duas notas rápidas no pedal, a perna quer ficar dura. Respira fundo! O segundo toque no <strong>'e'</strong> é leve e aproveita o retorno da mola do pedal.",
+                tip3: "3. Imprime em Fundo Branco", tip3Desc: "Clica em <strong>'🖨️ IMPRIMIR (A4)'</strong> lá em cima! A folha sai com fundo 100% branco e letras pretas nítidas para poupar tinta e estudares na bateria.",
+                aboutTitle: "Conversa de Baterista: Que Músicas Tocar?",
+                aboutDesc1: "O Hino dos Estádios!", aboutDesc1Text: "Em 1977, a banda <strong>Queen</strong> criou uma batida tão poderosa que até hoje milhões de pessoas batem os pés no chão e batem palmas nos estádios de futebol do mundo inteiro: <strong>'Pisa-Pisa-Palma!' (BUM-BUM-TÁ!)</strong>. Agora vais fazer exatamente isso nos pedais e tambores da bateria!",
+                aboutDesc2: "3 Músicas Famosas com este Ritmo e BPM!", aboutDesc2Text: "• <strong>A 81 BPM (Botão Queen):</strong> Tocas exatamente o hino mundial <em>'We Will Rock You'</em> da banda Queen (usa a Etapa 1 para tocar sem Chimbal igualzinho ao disco, ou a Etapa 2 com Chimbal)!<br>• <strong>A 105 BPM (Botão Linkin Park):</strong> Tocas na velocidade de grandes clássicos de Rock dos anos 2000 como <em>'In The End'</em> (Linkin Park)!<br>• <strong>A 109 BPM (Botão Aerosmith):</strong> Tocas o lendário groove de abertura de <em>'Walk This Way'</em> (Aerosmith & Run-D.M.C.)!",
+                challengeTitle: "O Desafio do Estádio Lotado",
+                challengeText: "<strong>Missão 1:</strong> Clica em <strong>Etapa 1 (Estádio Queen)</strong> a <strong>81 BPM</strong> e toca o 'BUM-BUM, TÁ!' junto com a música <em>'We Will Rock You'</em>.<br><br><strong>Missão 2:</strong> Muda para a <strong>Etapa 2 (Bateria Completa)</strong> e mantém a Mão Direita a tocar no Chimbal sem parar enquanto o teu pé faz o Bumbo Duplo durante 8 compassos seguidos!",
                 footer: "© 2026 Olavo Galerani de Almeida. Todos os direitos reservados."
             },
+            en: {
+                backBtn: "MENU",
+                printBtn: "PRINT (A4)",
+                backBtnBottom: "BACK TO MAIN MENU",
+                title: "Lesson 6: Double Kick", subtitle: "The legendary stadium beat of 'We Will Rock You'!",
+                tempo: "Tempo", play: "PLAY", stop: "STOP", stepBtn: "Step", speed: "Speed (BPM)", click: "Click",
+                slow: "Queen", med: "Linkin Park", fast: "Aerosmith", iphone: "📱 iOS Sound: Silent Mode Off",
+                stage1Btn: "Stage 1: Queen Stadium (Double Kick + Snare Only)", stage2Btn: "Stage 2: Full Drum Kit (With Hi-Hat!)",
+                restore: "RESTORE", clear: "CLEAR",
+                coachTitle: "Interactive Double Kick Coach:",
+                coachDefault: "Click '👣 Step' to see how your right foot plays two fast hits (1 + e) before the Snare!",
+                coachKick1: "🦶 <strong>1st KICK (DOWNBEAT):</strong> Heel up! The ball of your right foot steps for the first hit!",
+                coachKick2: "⚡ <strong>2nd FAST KICK (ON 'e'!):</strong> Ride the pedal spring and bounce the second hit ('BOOM-BOOM!')!",
+                coachSnare: "👏 <strong>STADIUM CLAP ON SNARE (KA!):</strong> Your foot rests and your Left Hand cracks the Snare!",
+                coachHH: "👉 <strong>STADIUM PAUSE ('e' of 2 & 4):</strong> Feet and Snare rest (only the Hi-Hat ticks in Stage 2)!",
+                legendK1: "1! / 3! = 1st Kick", legendK2: "e! = 2nd Fast Kick",
+                instSnare: "SNARE", instKick: "KICK 2x", instHihatC: "HI-HAT",
+                howRead: "HOW TO READ THIS SCORE",
+                rule1: "<strong class='text-orange-400'>The Twin Kicks:</strong> Your Right Foot plays <strong>TWO fast hits in a row</strong>: step on <strong>1</strong> and right after on the <strong>'e' of 1</strong> ('BOOM-BOOM!'). Then repeat on <strong>3</strong> and the <strong>'e' of 3</strong>!",
+                rule2: "<strong class='text-indigo-400'>The Snare Explosion:</strong> On numbers <strong>2</strong> and <strong>4</strong>, your foot rests and your Left Hand hits the Snare hard (<strong>KA!</strong>).",
+                rule3: "<strong class='text-yellow-400'>The Hi-Hat Glue:</strong> In Stage 2, since the Hi-Hat plays on all 8 squares, both kicks land right together with your Right Hand!",
+                vocalTitle: "SING THE RHYTHM:", vocalSub: "Sing just like the stadium crowd in 'We Will Rock You'!",
+                vocalText: "<span class='text-red-400'>BOOM</span> - <span class='text-orange-400'>BOOM!</span>, <span class='text-indigo-400'>KA!</span> - tss,<br><span class='text-red-400'>BOOM</span> - <span class='text-orange-400'>BOOM!</span>, <span class='text-indigo-400'>KA!</span> - tss",
+                infoTitle: "Technical Infographic: The Heel-Up Technique",
+                uploadInfoBtn: "Use Saved Image from Device",
+                resetInfoBtn: "Back to Multilingual Interactive Infographic",
+                svgP1Title: "1. THE HEEL-UP TECHNIQUE (FAST FOOT)",
+                svgP1Heel: "1. Heel in the AIR! ⬆", svgP1Ball: "2. Ball of foot bounces 2x!",
+                svgP1BoxTitle: "How to play 2 fast hits with one foot?",
+                svgP1BoxL1: "If you leave your heel flat on the floor, your foot is slow.",
+                svgP1BoxL2: "Lift your right heel slightly and use the ball of your foot",
+                svgP1BoxL3: "like a spring to bounce two quick hits ('BOOM-BOOM')!",
+                svgP2Title: "2. THE TWINS: 1 + e (BOOM-BOOM) ➔ 2 (KA!)",
+                svgP2B1: "1st BOOM", svgP2B2: "2nd BOOM!", svgP2B3: "KA! (SNARE)",
+                svgP3Title: "3. FROM THE STADIUM TO THE FULL DRUM KIT",
+                svgP3Step1: "STAGE 1 (STADIUM): Foot-Foot-Hand (BOOM-BOOM-KA!)",
+                svgP3Step1Sub: "Practice without Hi-Hat first until the double kick is clean.",
+                svgP3Step2: "STAGE 2 (FULL KIT): Add your Right Hand on the Hi-Hat!",
+                svgP3BottomText: "Both kicks land tightly together with the first 2 Hi-Hats!",
+                tipTitle: "Teacher's Tips",
+                tip1: "1. Heel-Up Technique", tip1Desc: "To play two fast Kick hits (<strong>BOOM-BOOM</strong>), don't leave your heel flat on the floor! Lift your right heel slightly and bounce on the ball of your foot like a spring.",
+                tip2: "2. Relax Your Leg", tip2Desc: "When we try to play two fast notes on the pedal, our leg wants to tense up. Breathe! The second hit on the <strong>'e'</strong> is a light bounce using the pedal's spring.",
+                tip3: "3. Print on White A4 Paper", tip3Desc: "Click <strong>'🖨️ PRINT (A4)'</strong> at the top! The sheet prints with a 100% white background and crisp black lines to save ink.",
+                aboutTitle: "Drummer's Chat: Famous Songs to Play!",
+                aboutDesc1: "The Ultimate Stadium Anthem!", aboutDesc1Text: "In 1977, the band <strong>Queen</strong> created a beat so powerful that millions of people still stomp their feet and clap their hands in stadiums worldwide: <strong>'Stomp-Stomp-Clap!' (BOOM-BOOM-KA!)</strong>. Now you're playing it on the drum kit!",
+                aboutDesc2: "3 Famous Songs with this Beat & BPM!", aboutDesc2Text: "• <strong>At 81 BPM (Queen Button):</strong> You're playing the exact world anthem <em>'We Will Rock You'</em> by Queen (use Stage 1 without Hi-Hat just like the record, or Stage 2 with Hi-Hat)!<br>• <strong>At 105 BPM (Linkin Park Button):</strong> You're playing at the speed of 2000s Rock classics like <em>'In The End'</em> (Linkin Park)!<br>• <strong>At 109 BPM (Aerosmith Button):</strong> You're playing the legendary opening groove of <em>'Walk This Way'</em> (Aerosmith & Run-D.M.C.)!",
+                challengeTitle: "The Packed Stadium Challenge",
+                challengeText: "<strong>Mission 1:</strong> Click <strong>Stage 1 (Queen Stadium)</strong> at <strong>81 BPM</strong> and play 'BOOM-BOOM, KA!' along with <em>'We Will Rock You'</em>.<br><br><strong>Mission 2:</strong> Switch to <strong>Stage 2 (Full Drum Kit)</strong> and keep your Right Hand ticking on the Hi-Hat non-stop while your foot plays the Double Kick for 8 measures!",
+                footer: "© 2026 Olavo Galerani de Almeida. All rights reserved."
+            },
             es: {
-                backBtn: "MENÚ PRINCIPAL",
-                title: "Lección 6: Bombo Doble", subtitle: "¡El ritmo de 'We Will Rock You'!",
-                tempo: "Tiempo", play: "TOCAR", stop: "PARAR", speed: "Velocidad (BPM)", click: "Click",
-                slow: "Lento", med: "We Will Rock You", fast: "Rápido", iphone: "📱 Sonido iOS: Modo Silencio Off",
-                markers: "MARCADORES:", restore: "RESTAURAR CLASE", clear: "BORRAR",
-                instSnare: "CAJA", instKick: "BOMBO", instHihat: "HI-HAT",
+                backBtn: "MENÚ",
+                printBtn: "IMPRIMIR (A4)",
+                backBtnBottom: "VOLVER AL MENÚ PRINCIPAL",
+                title: "Lección 6: Bombo Doble", subtitle: "¡El legendario ritmo de estadio de 'We Will Rock You'!",
+                tempo: "Tiempo", play: "TOCAR", stop: "PARAR", stepBtn: "Paso", speed: "Velocidad (BPM)", click: "Click",
+                slow: "Queen", med: "Linkin Park", fast: "Aerosmith", iphone: "📱 Sonido iOS: Modo Silencio Off",
+                stage1Btn: "Etapa 1: Estadio Queen (Solo Bombo Doble + Caja)", stage2Btn: "Etapa 2: Batería Completa (¡Con Hi-Hat!)",
+                restore: "RESTAURAR", clear: "BORRAR",
+                coachTitle: "Entrenador Interactivo de Bombo Doble:",
+                coachDefault: "¡Haz clic en '👣 Paso' para ver cómo el pie derecho da dos golpes rápidos (1 + e) antes de la Caja!",
+                coachKick1: "🦶 <strong>1º BOMBO (TIEMPO FUERTE):</strong> ¡Talón arriba! ¡La punta del pie derecho pisa para el primer golpe!",
+                coachKick2: "⚡ <strong>2º BOMBO RÁPIDO (¡EN LA 'e'!):</strong> ¡Aprovecha el resorte del pedal y da el segundo golpe ('¡PUM-PUM!')!",
+                coachSnare: "👏 <strong>PALMADA EN LA CAJA (¡TA!):</strong> ¡El pie descansa y la Mano Izquierda explota en la Caja!",
+                coachHH: "👉 <strong>PAUSA DEL ESTADIO ('e' del 2 y 4):</strong> ¡Pies y caja descansan (solo el Hi-Hat marca en la Etapa 2)!",
+                legendK1: "1! / 3! = 1º Bombo", legendK2: "e! = 2º Bombo Rápido",
+                instSnare: "CAJA", instKick: "BOMBO 2x", instHihatC: "HI-HAT",
                 howRead: "CÓMO LEER ESTA PARTITURA",
-                rule1: "<strong class='text-yellow-400'>Línea Superior:</strong> El Hi-Hat continúa en <strong>todos</strong> los cuadrados.",
-                rule2: "<strong class='text-indigo-400'>Línea del Medio:</strong> La Caja marca con fuerza los números <strong>2</strong> y <strong>4</strong>.",
-                rule3: "<strong class='text-red-400'>Línea Inferior:</strong> El Bombo golpea <strong>DOS VECES rápido</strong>: en el 1 y en la 'y' del 1. ¡Se repite en el 3!",
-                vocalTitle: "CANTA EL RITMO:", vocalSub: "¡La mejor manera de aprender es cantando antes de tocar!",
-                vocalText: "PUM-PUM, TA, PUM-PUM, TA",
+                rule1: "<strong class='text-orange-400'>Los Hermanos Gemelos en el Bombo:</strong> Tu Pie Derecho da <strong>DOS golpes rápidos seguidos</strong>: pisa en el <strong>1</strong> y enseguida en la <strong>'e' del 1</strong> ('¡PUM-PUM!'). ¡Luego repite igual en el <strong>3</strong> y en la <strong>'e' del 3</strong>!",
+                rule2: "<strong class='text-indigo-400'>La Explosión en la Caja:</strong> En los números <strong>2</strong> y <strong>4</strong>, el pie descansa y la Mano Izquierda golpea fuerte la Caja (<strong>¡TA!</strong>).",
+                rule3: "<strong class='text-yellow-400'>El Pegamento del Hi-Hat:</strong> En la Etapa 2, como el Hi-Hat toca en todas las casillas, ¡los dos bombos caen junto con los dos primeros golpes de tu Mano Derecha!",
+                vocalTitle: "CANTA EL RITMO:", vocalSub: "¡Canta igual que la multitud del estadio en 'We Will Rock You'!",
+                vocalText: "<span class='text-red-400'>PUM</span> - <span class='text-orange-400'>¡PUM!</span>, <span class='text-indigo-400'>¡TA!</span> - tss,<br><span class='text-red-400'>PUM</span> - <span class='text-orange-400'>¡PUM!</span>, <span class='text-indigo-400'>¡TA!</span> - tss",
+                infoTitle: "Infografía Técnica: La Técnica del Talón Levantado",
+                uploadInfoBtn: "Usar Imagen Guardada",
+                resetInfoBtn: "Volver a la Infografía Interactiva",
+                svgP1Title: "1. TÉCNICA DEL TALÓN LEVANTADO (HEEL-UP)",
+                svgP1Heel: "1. ¡Talón en el AIRE! ⬆", svgP1Ball: "2. ¡La punta rebota 2x!",
+                svgP1BoxTitle: "¿Cómo dar 2 golpes tan rápidos con el pie?",
+                svgP1BoxL1: "Si dejas el talón pegado al suelo, el pie se vuelve lento.",
+                svgP1BoxL2: "Levanta un poco el talón y usa la punta del pie",
+                svgP1BoxL3: "¡como un resorte para dar dos saltitos rápidos ('¡PUM-PUM!')!",
+                svgP2Title: "2. LOS GEMELOS: 1 + e (PUM-PUM) ➔ 2 (¡TA!)",
+                svgP2B1: "1º PUM", svgP2B2: "2º ¡PUM!", svgP2B3: "¡TA! (CAJA)",
+                svgP3Title: "3. DEL ESTADIO A LA BATERÍA COMPLETA",
+                svgP3Step1: "ETAPA 1 (ESTADIO): Pie-Pie-Mano (¡PUM-PUM-TA!)",
+                svgP3Step1Sub: "Entrena primero sin el Hi-Hat hasta que el doble bombo salga limpio.",
+                svgP3Step2: "ETAPA 2 (COMPLETO): ¡Une la Mano Derecha en el Hi-Hat!",
+                svgP3BottomText: "¡Los 2 bombos caen pegaditos con los 2 primeros Hi-Hats!",
                 tipTitle: "Consejos del Profesor",
-                tip1: "Técnica del Talón", tip1Desc: "Para dar esos dos golpes de bombo muy rápidos (PUM-PUM), ¡no dejes el talón apoyado en el suelo! Levanta el talón del pie derecho y usa la punta del pie para 'saltar' sobre el pedal rápidamente.",
-                tip2: "Relaja la Pierna", tip2Desc: "Cuando intentamos hacer algo rápido, nuestro cuerpo tiende a tensarse. Respira hondo. El segundo toque del bombo debe ser un reflejo ligero, no necesitas hundir el pie en el suelo con fuerza bruta.",
-                aboutTitle: "Sobre esta Clase",
-                aboutDesc1: "La Evolución de la Base", aboutDesc1Text: "Al añadir un segundo toque en el bombo justo al principio del compás, creamos un ritmo que suena imponente y pesado, perfecto para animar a multitudes en estadios.",
-                aboutDesc2: "La Referencia: Queen", aboutDesc2Text: "La canción 'We Will Rock You' usa exactamente este patrón: Dos golpes en el suelo (Bombo) y una palmada (Caja). Es un himno universal y la mejor manera de introducir la coordinación rápida del pie para principiantes.",
-                challengeTitle: "El Desafío del Estadio",
-                challengeText: "Ajusta el simulador en <strong>81 We Will Rock You</strong>. El desafío es no retrasar el segundo toque del bombo. Tienen que sonar muy unidos, casi como gemelos. ¡Intenta tocar 8 veces seguidas sin fallar!",
+                tip1: "1. Talón Levantado", tip1Desc: "Para dar dos golpes rápidos de Bombo (<strong>PUM-PUM</strong>), ¡no dejes el talón apoyado en el suelo! Levanta el talón derecho y usa la punta del pie como un resorte.",
+                tip2: "2. Pierna Relajada", tip2Desc: "Cuando intentamos tocar dos notas rápidas en el pedal, la pierna tiende a tensarse. ¡Respira! El segundo golpe en la <strong>'e'</strong> es un rebote ligero.",
+                tip3: "3. Imprime en Fondo Blanco A4", tip3Desc: "¡Haz clic en <strong>'🖨️ IMPRIMIR (A4)'</strong> arriba! La hoja sale con fondo 100% blanco y líneas negras para ahorrar tinta.",
+                aboutTitle: "Charla de Baterista: ¿Qué Canciones Tocar?",
+                aboutDesc1: "¡El Himno de los Estadios!", aboutDesc1Text: "En 1977, la banda <strong>Queen</strong> creó un ritmo tan poderoso que millones de personas siguen pisando fuerte y aplaudiendo en los estadios de todo el mundo: <strong>'¡Pisa-Pisa-Palma!' (¡PUM-PUM-TA!)</strong>.",
+                aboutDesc2: "¡3 Canciones Famosas con este Ritmo y BPM!", aboutDesc2Text: "• <strong>A 81 BPM (Botón Queen):</strong> ¡Tocas el himno mundial <em>'We Will Rock You'</em> de Queen (usa la Etapa 1 sin Hi-Hat igual al disco, o la Etapa 2 con Hi-Hat)!<br>• <strong>A 105 BPM (Botón Linkin Park):</strong> ¡Tocas a la velocidad de clásicos del Rock como <em>'In The End'</em> (Linkin Park)!<br>• <strong>A 109 BPM (Botón Aerosmith):</strong> ¡Tocas el legendario ritmo inicial de <em>'Walk This Way'</em> (Aerosmith & Run-D.M.C.)!",
+                challengeTitle: "El Desafío del Estadio Lleno",
+                challengeText: "<strong>Misión 1:</strong> Haz clic en <strong>Etapa 1 (Estadio Queen)</strong> a <strong>81 BPM</strong> y toca el '¡PUM-PUM, TA!' junto con <em>'We Will Rock You'</em>.<br><br><strong>Misión 2:</strong> Cambia a la <strong>Etapa 2 (Batería Completa)</strong> y mantén la Mano Derecha en el Hi-Hat mientras tu pie hace el Bombo Doble durante 8 compases!",
                 footer: "© 2026 Olavo Galerani de Almeida. Todos los derechos reservados."
             },
             it: {
-                backBtn: "MENU PRINCIPALE",
-                title: "Lezione 6: Doppia Cassa", subtitle: "Il ritmo di 'We Will Rock You'!",
-                tempo: "Tempo", play: "SUONA", stop: "FERMA", speed: "Velocità (BPM)", click: "Click",
-                slow: "Lento", med: "We Will Rock You", fast: "Veloce", iphone: "📱 Audio iOS: Disattiva Silenzioso",
-                markers: "INDICATORI DI TEMPO:", restore: "RIPRISTINA LEZIONE", clear: "CANCELLA",
-                instSnare: "RULLANTE", instKick: "CASSA", instHihat: "CHARLESTON",
+                backBtn: "MENU",
+                printBtn: "STAMPA (A4)",
+                backBtnBottom: "TORNA AL MENU PRINCIPALE",
+                title: "Lezione 6: Doppia Cassa", subtitle: "Il leggendario ritmo da stadio di 'We Will Rock You'!",
+                tempo: "Tempo", play: "SUONA", stop: "FERMA", stepBtn: "Passo", speed: "Velocità (BPM)", click: "Click",
+                slow: "Queen", med: "Linkin Park", fast: "Aerosmith", iphone: "📱 Audio iOS: Disattiva Silenzioso",
+                stage1Btn: "Fase 1: Stadio Queen (Solo Doppia Cassa + Rullante)", stage2Btn: "Fase 2: Batteria Completa (Con Charleston!)",
+                restore: "RIPRISTINA", clear: "CANCELLA",
+                coachTitle: "Allenatore Interattivo Doppia Cassa:",
+                coachDefault: "Clicca su '👣 Passo' per vedere come il piede destro fa due colpi veloci (1 + e) prima del Rullante!",
+                coachKick1: "🦶 <strong>1ª CASSA (TEMPO FORTE):</strong> Tallone alzato! La punta del piede destro spinge per il primo colpo!",
+                coachKick2: "⚡ <strong>2ª CASSA VELOCE (SULLA 'e'!):</strong> Sfrutta la molla del pedale e fai il secondo colpo ('TUM-TUM!')!",
+                coachSnare: "👏 <strong>BATTITO SUL RULLANTE (TA!):</strong> Il piede riposa e la Mano Sinistra esplode sul Rullante!",
+                coachHH: "👉 <strong>PAUSA DELLO STADIO ('e' del 2 e 4):</strong> Piedi e rullante riposano (solo il Charleston suona nella Fase 2)!",
+                legendK1: "1! / 3! = 1ª Cassa", legendK2: "e! = 2ª Cassa Veloce",
+                instSnare: "RULLANTE", instKick: "CASSA 2x", instHihatC: "CHARLESTON",
                 howRead: "COME LEGGERE QUESTA PARTITURA",
-                rule1: "<strong class='text-yellow-400'>Linea Superiore:</strong> Il Charleston continua su <strong>tutti</strong> i quadrati.",
-                rule2: "<strong class='text-indigo-400'>Linea Centrale:</strong> Il Rullante colpisce forte sui numeri <strong>2</strong> e <strong>4</strong>.",
-                rule3: "<strong class='text-red-400'>Linea Inferiore:</strong> La Cassa suona <strong>DUE VOLTE veloce</strong>: sull'1 e sulla 'e' dell'1. Si ripete sul 3!",
-                vocalTitle: "CANTA IL RITMO:", vocalSub: "Il modo migliore per imparare è cantare prima di suonare!",
-                vocalText: "TUM-TUM, TA, TUM-TUM, TA",
+                rule1: "<strong class='text-orange-400'>I Gemelli sulla Cassa:</strong> Il tuo Piede Destro fa <strong>DUE colpi veloci di fila</strong>: preme sull'<strong>1</strong> e subito dopo sulla <strong>'e' dell'1</strong> ('TUM-TUM!'). Poi ripete uguale sul <strong>3</strong> e sulla <strong>'e' del 3</strong>!",
+                rule2: "<strong class='text-indigo-400'>L'Esplosione sul Rullante:</strong> Sui numeri <strong>2</strong> e <strong>4</strong>, il piede riposa e la Mano Sinistra colpisce forte il Rullante (<strong>TA!</strong>).",
+                rule3: "<strong class='text-yellow-400'>La Colla del Charleston:</strong> Nella Fase 2, poiché il Charleston suona su tutte le caselle, le due casse cadono esattamente insieme ai primi due colpi della Mano Destra!",
+                vocalTitle: "CANTA IL RITMO:", vocalSub: "Canta proprio come la folla dello stadio in 'We Will Rock You'!",
+                vocalText: "<span class='text-red-400'>TUM</span> - <span class='text-orange-400'>TUM!</span>, <span class='text-indigo-400'>TA!</span> - tss,<br><span class='text-red-400'>TUM</span> - <span class='text-orange-400'>TUM!</span>, <span class='text-indigo-400'>TA!</span> - tss",
+                infoTitle: "Infografica Tecnica: La Tecnica del Tallone Alzato",
+                uploadInfoBtn: "Usa Immagine Salvata",
+                resetInfoBtn: "Torna all'Infografica Interattiva",
+                svgP1Title: "1. TECNICA DEL TALLONE ALZATO (HEEL-UP)",
+                svgP1Heel: "1. Tallone in ARIA! ⬆", svgP1Ball: "2. La punta rimbalza 2x!",
+                svgP1BoxTitle: "Come fare 2 colpi così veloci col piede?",
+                svgP1BoxL1: "Se lasci il tallone incollato a terra, il piede è lento.",
+                svgP1BoxL2: "Alza leggermente il tallone e usa la punta del piede",
+                svgP1BoxL3: "come una molla per fare due saltelli veloci ('TUM-TUM')!",
+                svgP2Title: "2. I GEMELLI: 1 + e (TUM-TUM) ➔ 2 (TA!)",
+                svgP2B1: "1º TUM", svgP2B2: "2º TUM!", svgP2B3: "TA! (RULLANTE)",
+                svgP3Title: "3. DALLO STADIO ALLA BATTERIA COMPLETA",
+                svgP3Step1: "FASE 1 (STADIO): Piede-Piede-Mano (TUM-TUM-TA!)",
+                svgP3Step1Sub: "Allenati prima senza Charleston finché il doppio colpo è pulito.",
+                svgP3Step2: "FASE 2 (COMPLETO): Aggiungi la Mano Destra sul Charleston!",
+                svgP3BottomText: "Le 2 casse cadono perfettamente insieme ai primi 2 Charleston!",
                 tipTitle: "I Consigli del Maestro",
-                tip1: "Tecnica del Tallone", tip1Desc: "Per dare quei due colpi di cassa molto veloci (TUM-TUM), non lasciare il tallone appoggiato a terra! Alza il tallone destro e usa la punta del piede per 'rimbalzare' velocemente sul pedale.",
-                tip2: "Rilassa la Gamba", tip2Desc: "Quando proviamo a fare qualcosa di veloce, il nostro corpo si tende. Fai un bel respiro. Il secondo colpo di cassa deve essere un riflesso leggero, non devi affondare il piede nel pavimento con forza bruta.",
-                aboutTitle: "Info su questa Lezione",
-                aboutDesc1: "L'Evoluzione della Base", aboutDesc1Text: "Aggiungendo un secondo colpo di cassa proprio all'inizio della misura, creiamo un ritmo che suona imponente e pesante, perfetto per animare le folle negli stadi.",
-                aboutDesc2: "Il Riferimento: Queen", aboutDesc2Text: "La canzone 'We Will Rock You' usa esattamente questo modello: Due colpi sul pavimento (Cassa) e un battito di mani (Rullante). È un inno universale e il modo migliore per introdurre la coordinazione veloce del piede per i principianti.",
-                challengeTitle: "La Sfida dello Stadio",
-                challengeText: "Imposta il simulatore su <strong>81 We Will Rock You</strong>. La sfida è non ritardare il secondo colpo di cassa. Devono suonare molto vicini, quasi come gemelli. Prova a suonare 8 volte di fila senza sbagliare!",
+                tip1: "1. Tallone Alzato", tip1Desc: "Per dare due colpi veloci di Cassa (<strong>TUM-TUM</strong>), non lasciare il tallone appoggiato a terra! Alza il tallone destro e usa la punta del piede come una molla.",
+                tip2: "2. Gamba Rilassata", tip2Desc: "Quando proviamo a fare due note veloci sul pedale, la gamba tende a irrigidirsi. Respira! Il secondo colpo sulla <strong>'e'</strong> è un rimbalzo leggero.",
+                tip3: "3. Stampa su Sfondo Bianco A4", tip3Desc: "Clicca su <strong>'🖨️ STAMPA (A4)'</strong> in alto! La scheda viene stampata con sfondo 100% bianco e linee nere per risparmiare inchiostro.",
+                aboutTitle: "Chiacchierata da Batterista: Quali Canzoni Suonare?",
+                aboutDesc1: "L'Inno degli Stadi!", aboutDesc1Text: "Nel 1977 i <strong>Queen</strong> hanno creato un ritmo così potente che milioni di persone battono ancora i piedi e le mani negli stadi di tutto il mondo: <strong>'Piede-Piede-Mano!' (TUM-TUM-TA!)</strong>.",
+                aboutDesc2: "3 Canzoni Famose con questo Ritmo e BPM!", aboutDesc2Text: "• <strong>A 81 BPM (Pulsante Queen):</strong> Suoni l'inno mondiale <em>'We Will Rock You'</em> dei Queen (usa la Fase 1 senza Charleston come nel disco, o la Fase 2 col Charleston)!<br>• <strong>A 105 BPM (Pulsante Linkin Park):</strong> Suoni alla velocità di grandi classici Rock come <em>'In The End'</em> (Linkin Park)!<br>• <strong>A 109 BPM (Pulsante Aerosmith):</strong> Suoni il leggendario groove iniziale di <em>'Walk This Way'</em> (Aerosmith & Run-D.M.C.)!",
+                challengeTitle: "La Sfida dello Stadio Pieno",
+                challengeText: "<strong>Missione 1:</strong> Clicca su <strong>Fase 1 (Stadio Queen)</strong> a <strong>81 BPM</strong> e suona 'TUM-TUM, TA!' insieme a <em>'We Will Rock You'</em>.<br><br><strong>Missione 2:</strong> Passa alla <strong>Fase 2 (Batteria Completa)</strong> e mantieni la Mano Destra sul Charleston mentre il piede fa la Doppia Cassa per 8 battute!",
                 footer: "© 2026 Olavo Galerani de Almeida. Tutti i diritti riservati."
             },
             de: {
-                backBtn: "HAUPTMENÜ",
-                title: "Lektion 6: Doppel-Bassdrum", subtitle: "Der Beat von 'We Will Rock You'!",
-                tempo: "Takt", play: "SPIELEN", stop: "STOPP", speed: "Tempo (BPM)", click: "Klick",
-                slow: "Langsam", med: "We Will Rock You", fast: "Schnell", iphone: "📱 iOS Ton: Stummmodus aus",
-                markers: "TAKTMARKIERUNGEN:", restore: "LEKTION LADEN", clear: "LÖSCHEN",
-                instSnare: "SNARE", instKick: "BASSDRUM", instHihat: "HI-HAT",
+                backBtn: "MENÜ",
+                printBtn: "DRUCKEN (A4)",
+                backBtnBottom: "ZURÜCK ZUM HAUPTMENÜ",
+                title: "Lektion 6: Doppel-Bassdrum", subtitle: "Der legendäre Stadion-Beat von 'We Will Rock You'!",
+                tempo: "Takt", play: "SPIELEN", stop: "STOPP", stepBtn: "Schritt", speed: "Tempo (BPM)", click: "Klick",
+                slow: "Queen", med: "Linkin Park", fast: "Aerosmith", iphone: "📱 iOS Ton: Stummmodus aus",
+                stage1Btn: "Stufe 1: Queen-Stadion (Nur Doppel-Kick + Snare)", stage2Btn: "Stufe 2: Volles Schlagzeug (Mit Hi-Hat!)",
+                restore: "WIEDERHERSTELLEN", clear: "LÖSCHEN",
+                coachTitle: "Interaktiver Doppel-Bassdrum-Trainer:",
+                coachDefault: "Klicke auf '👣 Schritt', um zu sehen, wie der rechte Fuß zwei schnelle Schläge (1 + e) vor der Snare spielt!",
+                coachKick1: "🦶 <strong>1. BASSDRUM (HAUPTSCHLAG):</strong> Ferse hoch! Der Fußballen tritt für den ersten Schlag!",
+                coachKick2: "⚡ <strong>2. SCHNELLER KICK (AUF 'e'!):</strong> Nutze die Pedalfeder und hüpfe den zweiten Schlag ('BUM-BUM!')!",
+                coachSnare: "👏 <strong>STADION-KLATSCHER AUF DER SNARE (PA!):</strong> Der Fuß ruht und die Linke Hand knallt auf die Snare!",
+                coachHH: "👉 <strong>STADION-PAUSE ('e' von 2 & 4):</strong> Fuß und Snare ruhen (nur die Hi-Hat tickt in Stufe 2)!",
+                legendK1: "1! / 3! = 1. Kick", legendK2: "e! = 2. Schneller Kick",
+                instSnare: "SNARE", instKick: "BASSDRUM 2x", instHihatC: "HI-HAT",
                 howRead: "WIE MAN DIESE PARTITUR LIEST",
-                rule1: "<strong class='text-yellow-400'>Obere Zeile:</strong> Die Hi-Hat spielt weiterhin auf <strong>allen</strong> Quadraten.",
-                rule2: "<strong class='text-indigo-400'>Mittlere Zeile:</strong> Die Snare schlägt hart auf die Zahlen <strong>2</strong> und <strong>4</strong>.",
-                rule3: "<strong class='text-red-400'>Untere Zeile:</strong> Die Bassdrum schlägt <strong>ZWEIMAL schnell</strong>: auf der 1 und dem 'und' der 1. Wiederholt sich auf der 3!",
-                vocalTitle: "SINGE DEN RHYTHMUS:", vocalSub: "Der beste Weg zu lernen ist, vor dem Spielen zu singen!",
-                vocalText: "BUM-BUM, PA, BUM-BUM, PA",
+                rule1: "<strong class='text-orange-400'>Die Zwillinge auf der Bassdrum:</strong> Dein Rechter Fuß spielt <strong>ZWEI schnelle Schläge hintereinander</strong>: tritt auf <strong>1</strong> und direkt danach auf das <strong>'e' von 1</strong> ('BUM-BUM!'). Wiederhole das auf <strong>3</strong> und dem <strong>'e' von 3</strong>!",
+                rule2: "<strong class='text-indigo-400'>Die Snare-Explosion:</strong> Auf den Zahlen <strong>2</strong> und <strong>4</strong> hat der Fuß Pause und die Linke Hand schlägt kräftig die Snare (<strong>PA!</strong>).",
+                rule3: "<strong class='text-yellow-400'>Der Hi-Hat-Kleber:</strong> In Stufe 2 spielt die Hi-Hat auf allen 8 Kästchen, sodass beide Kicks exakt mit deiner Rechten Hand zusammenfallen!",
+                vocalTitle: "SINGE DEN RHYTHMUS:", vocalSub: "Singe genau wie die Stadionmenge bei 'We Will Rock You'!",
+                vocalText: "<span class='text-red-400'>BUM</span> - <span class='text-orange-400'>BUM!</span>, <span class='text-indigo-400'>PA!</span> - tss,<br><span class='text-red-400'>BUM</span> - <span class='text-orange-400'>BUM!</span>, <span class='text-indigo-400'>PA!</span> - tss",
+                infoTitle: "Technische Infografik: Die Ferse-Hoch-Technik",
+                uploadInfoBtn: "Gespeichertes Bild verwenden",
+                resetInfoBtn: "Zurück zur interaktiven Infografik",
+                svgP1Title: "1. DIE FERSE-HOCH-TECHNIK (HEEL-UP)",
+                svgP1Heel: "1. Ferse in der LUFT! ⬆", svgP1Ball: "2. Fußballen hüpft 2x!",
+                svgP1BoxTitle: "Wie schafft man 2 so schnelle Schläge mit dem Fuß?",
+                svgP1BoxL1: "Wenn die Ferse flach am Boden klebt, ist der Fuß langsam.",
+                svgP1BoxL2: "Hebe die rechte Ferse leicht an und nutze den Fußballen",
+                svgP1BoxL3: "wie eine Feder für zwei schnelle Hüpfer ('BUM-BUM')!",
+                svgP2Title: "2. DIE ZWILLINGE: 1 + e (BUM-BUM) ➔ 2 (PA!)",
+                svgP2B1: "1. BUM", svgP2B2: "2. BUM!", svgP2B3: "PA! (SNARE)",
+                svgP3Title: "3. VOM STADION ANS VOLLE SCHLAGZEUG",
+                svgP3Step1: "STUFE 1 (STADION): Fuß-Fuß-Hand (BUM-BUM-PA!)",
+                svgP3Step1Sub: "Übe zuerst ohne Hi-Hat, bis der Doppel-Kick sauber sitzt.",
+                svgP3Step2: "STUFE 2 (VOLLES KIT): Nimm die Rechte Hand auf der Hi-Hat dazu!",
+                svgP3BottomText: "Beide Kicks landen genau zusammen mit den ersten 2 Hi-Hats!",
                 tipTitle: "Tipps vom Lehrer",
-                tip1: "Ferse Hoch Technik", tip1Desc: "Um diese zwei schnellen Kicks (BUM-BUM) zu spielen, lassen Sie Ihre Ferse nicht flach auf dem Boden! Heben Sie die rechte Ferse und benutzen Sie den Fußballen, um schnell auf dem Pedal zu 'hüpfen'.",
-                tip2: "Entspanne das Bein", tip2Desc: "Wenn wir versuchen, etwas schnell zu tun, verspannt sich unser Körper. Atme tief durch. Der zweite Kick-Schlag sollte ein leichter Reflex sein, du musst deinen Fuß nicht mit roher Gewalt in den Boden rammen.",
-                aboutTitle: "Über diese Lektion",
-                aboutDesc1: "Die Basis-Evolution", aboutDesc1Text: "Indem wir gleich zu Beginn des Taktes einen zweiten Kick-Schlag hinzufügen, erzeugen wir einen Rhythmus, der imposant und schwer klingt, perfekt, um das Publikum in Stadien anzuheizen.",
-                aboutDesc2: "Die Referenz: Queen", aboutDesc2Text: "Das Lied 'We Will Rock You' verwendet genau dieses Muster: Zwei Schläge auf den Boden (Bassdrum) und ein Klatschen (Snare). Es ist eine universelle Hymne und der beste Weg, Anfängern die schnelle Fußkoordination beizubringen.",
+                tip1: "1. Ferse Hoch (Heel-Up)", tip1Desc: "Um zwei schnelle Bassdrum-Schläge (<strong>BUM-BUM</strong>) zu spielen, lass die Ferse nicht am Boden! Hebe die rechte Ferse an und hüpfe mit dem Fußballen auf dem Pedal.",
+                tip2: "2. Bein entspannen", tip2Desc: "Wenn wir zwei schnelle Noten auf dem Pedal spielen wollen, verkrampft das Bein leicht. Atme tief durch! Der zweite Schlag auf dem <strong>'e'</strong> ist ein lockerer Reflex.",
+                tip3: "3. Auf weißem A4-Papier drucken", tip3Desc: "Klicke oben auf <strong>'🖨️ DRUCKEN (A4)'</strong>! Das Blatt wird mit 100% weißem Hintergrund und schwarzen Linien tintensparend gedruckt.",
+                aboutTitle: "Schlagzeuger-Chat: Berühmte Songs zum Mitspielen!",
+                aboutDesc1: "Die ultimative Stadion-Hymne!", aboutDesc1Text: "1977 schuf die Band <strong>Queen</strong> einen Beat, zu dem bis heute Millionen Menschen in Stadien auf der ganzen Welt stampfen und klatschen: <strong>'Stampf-Stampf-Klatsch!' (BUM-BUM-PA!)</strong>.",
+                aboutDesc2: "3 Berühmte Songs mit diesem Beat & BPM!", aboutDesc2Text: "• <strong>Bei 81 BPM (Queen-Button):</strong> Du spielst die Welthymne <em>'We Will Rock You'</em> von Queen (nutze Stufe 1 ohne Hi-Hat wie im Original oder Stufe 2 mit Hi-Hat)!<br>• <strong>Bei 105 BPM (Linkin Park-Button):</strong> Du spielst im Tempo großer 2000er-Rockhits wie <em>'In The End'</em> (Linkin Park)!<br>• <strong>Bei 109 BPM (Aerosmith-Button):</strong> Du spielst den legendären Eröffnungs-Groove von <em>'Walk This Way'</em> (Aerosmith & Run-D.M.C.)!",
                 challengeTitle: "Die Stadion-Herausforderung",
-                challengeText: "Stellen Sie den Simulator auf <strong>81 We Will Rock You</strong> ein. Die Herausforderung besteht darin, den zweiten Bassdrum-Schlag nicht zu verzögern. Sie müssen sehr dicht beieinander klingen, fast wie Zwillinge. Versuchen Sie, 8 Mal hintereinander fehlerfrei zu spielen!",
+                challengeText: "<strong>Mission 1:</strong> Klicke auf <strong>Stufe 1 (Queen-Stadion)</strong> bei <strong>81 BPM</strong> und spiele 'BUM-BUM, PA!' zu <em>'We Will Rock You'</em>.<br><br><strong>Mission 2:</strong> Wechsle zu <strong>Stufe 2 (Volles Schlagzeug)</strong> und halte deine Rechte Hand auf der Hi-Hat am Laufen, während dein Fuß 8 Takte lang den Doppel-Kick spielt!",
                 footer: "© 2026 Olavo Galerani de Almeida. Alle Rechte vorbehalten."
             }
         };
@@ -637,7 +1235,6 @@
         function setLanguage(lang) {
             currentLang = lang;
             
-            // Highlight active flag
             document.querySelectorAll('[id^="lang-"]').forEach(btn => {
                 btn.className = "lang-idle border-2 rounded-xl px-2 py-1 transition-all flex items-center justify-center";
             });
@@ -649,15 +1246,21 @@
             const t = translations[lang];
             if(!t) return;
             
-            // Safe innerText assignments
             const safeSetText = (id, text) => { const el = document.getElementById(id); if(el) el.innerText = text; };
             const safeSetHTML = (id, html) => { const el = document.getElementById(id); if(el) el.innerHTML = html; };
 
-            safeSetHTML('t-backBtn', t.backBtn); 
+            const labels = getHandLabels();
+            safeSetText('double-tag-k1', labels.k1Tag);
+            safeSetText('double-tag-k2', labels.k2Tag);
+
+            safeSetHTML('t-backBtn', t.backBtn);
+            safeSetText('t-printBtn', t.printBtn);
+            safeSetText('t-backBtnBottom', t.backBtnBottom); 
             safeSetText('t-title', t.title);
-            safeSetText('t-subtitle', t.subtitle);
+            safeSetHTML('t-subtitle', `<span>🔥</span> ` + t.subtitle);
             safeSetText('t-tempo', t.tempo);
             safeSetText('t-play', isPlaying ? t.stop : t.play);
+            safeSetText('t-stepBtn', t.stepBtn);
             safeSetText('t-speed', t.speed);
             safeSetText('t-slow', t.slow);
             safeSetText('t-med', t.med);
@@ -665,15 +1268,21 @@
             safeSetText('t-iphone', t.iphone);
             safeSetText('t-click', t.click);
             
-            safeSetText('t-markers', t.markers);
+            safeSetText('t-stage1Btn', t.stage1Btn);
+            safeSetText('t-stage2Btn', t.stage2Btn);
             safeSetText('t-restore', t.restore);
             safeSetText('t-clear', t.clear);
             
-            safeSetText('t-instHihat', t.instHihat);
+            safeSetText('t-coachTitle', t.coachTitle);
+            safeSetHTML('coach-message', t.coachDefault);
+            safeSetText('t-legendK1', t.legendK1);
+            safeSetText('t-legendK2', t.legendK2);
+
+            safeSetText('t-instHihatC', t.instHihatC);
             safeSetText('t-instSnare', t.instSnare);
             safeSetText('t-instKick', t.instKick);
             
-            safeSetHTML('t-howRead', t.howRead);
+            safeSetText('t-howRead', t.howRead);
             safeSetHTML('t-rule1', t.rule1);
             safeSetHTML('t-rule2', t.rule2);
             safeSetHTML('t-rule3', t.rule3);
@@ -682,22 +1291,47 @@
             safeSetText('t-vocalSub', t.vocalSub);
             safeSetHTML('t-vocalText', t.vocalText);
 
-            safeSetHTML('t-tipTitle', `<span>👨‍🏫</span> ` + (t.tipTitle.replace(/^[^\s]+ /, '') || t.tipTitle));
+            // Traduzir o Infográfico Vetorial Embutido
+            safeSetText('t-infoTitle', t.infoTitle);
+            safeSetText('t-uploadInfoBtn', t.uploadInfoBtn);
+            safeSetText('t-resetInfoBtn', t.resetInfoBtn);
+            safeSetText('svg-p1-title', t.svgP1Title);
+            safeSetText('svg-p1-heel', t.svgP1Heel);
+            safeSetText('svg-p1-ball', t.svgP1Ball);
+            safeSetText('svg-p1-boxTitle', t.svgP1BoxTitle);
+            safeSetText('svg-p1-boxL1', t.svgP1BoxL1);
+            safeSetText('svg-p1-boxL2', t.svgP1BoxL2);
+            safeSetText('svg-p1-boxL3', t.svgP1BoxL3);
+            safeSetText('svg-p2-title', t.svgP2Title);
+            safeSetText('svg-p2-b1', t.svgP2B1);
+            safeSetText('svg-p2-b2', t.svgP2B2);
+            safeSetText('svg-p2-b3', t.svgP2B3);
+            safeSetText('svg-p3-title', t.svgP3Title);
+            safeSetText('svg-p3-step1', t.svgP3Step1);
+            safeSetText('svg-p3-step1Sub', t.svgP3Step1Sub);
+            safeSetText('svg-p3-step2', t.svgP3Step2);
+            safeSetText('svg-p3-bottomText', t.svgP3BottomText);
+
+            safeSetText('t-tipTitle', t.tipTitle);
             safeSetText('t-tip1', t.tip1);
             safeSetHTML('t-tip1Desc', t.tip1Desc);
             safeSetText('t-tip2', t.tip2);
             safeSetHTML('t-tip2Desc', t.tip2Desc);
+            safeSetText('t-tip3', t.tip3);
+            safeSetHTML('t-tip3Desc', t.tip3Desc);
 
-            safeSetHTML('t-aboutTitle', `<span>📖</span> ` + (t.aboutTitle.replace(/^[^\s]+ /, '') || t.aboutTitle));
+            safeSetText('t-aboutTitle', t.aboutTitle);
             safeSetText('t-aboutDesc1', t.aboutDesc1);
-            safeSetText('t-aboutDesc1Text', t.aboutDesc1Text);
+            safeSetHTML('t-aboutDesc1Text', t.aboutDesc1Text);
             safeSetText('t-aboutDesc2', t.aboutDesc2);
             safeSetHTML('t-aboutDesc2Text', t.aboutDesc2Text);
             
-            safeSetHTML('t-challengeTitle', `<span>🏆</span> ` + (t.challengeTitle.replace(/^[^\s]+ /, '') || t.challengeTitle));
+            safeSetText('t-challengeTitle', t.challengeTitle);
             safeSetHTML('t-challengeText', t.challengeText);
             
             safeSetText('t-footer', t.footer);
+
+            render();
         }
     </script>
 </body>
